@@ -2325,7 +2325,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 <h4 class="anchored" data-anchor-id="representación-gráfica-de-los-números-naturales"><span style="color: #e92121;">Representación gráfica de los números naturales</span></h4>
 <p>Observe que <img src="https://latex.codecogs.com/png.latex?0%20%3C%20n"> para todo <img src="https://latex.codecogs.com/png.latex?n%20%5Cin%20%5Cmathbb%7BN%7D%20%5Csetminus%20%5C%7B0%5C%7D">, y que si <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> son tales que <img src="https://latex.codecogs.com/png.latex?n%20%3C%20m">, entonces <img src="https://latex.codecogs.com/png.latex?S(n)%20%3C%20S(m)">.</p>
 <p>Vamos a representar los números naturales de izquierda a derecha comenzando con el menor que es el <img src="https://latex.codecogs.com/png.latex?0"> y continuando con sus sucesores, como muestra la siguiente figura:</p>
-<div id="9d65480a" class="cell" data-execution_count="1">
+<div id="e062b402" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2335,7 +2335,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 </div>
 </div>
 <p>En general, dados <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> con <img src="https://latex.codecogs.com/png.latex?n%20%3Cm">, gráficamente los representaremos con <img src="https://latex.codecogs.com/png.latex?m"> a la derecha de <img src="https://latex.codecogs.com/png.latex?n">, como muestra la siguiente figura:</p>
-<div id="1b28b707" class="cell" data-execution_count="2">
+<div id="0491a85f" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -3413,86 +3413,99 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
   render();
 })();
 </script>
-<p>Introduce dos números naturales cualesquiera y usa los botones para observar cómo aparece cada cifra del multiplicador de derecha a izquierda, generando su respectivo producto parcial hasta completar la suma total.</p>
-<div id="mult-interactive" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 880px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+</section>
+<section id="ejemplo-interactivo-de-multiplicación-por-un-número-natural" class="level4">
+<h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-multiplicación-por-un-número-natural">Ejemplo interactivo de multiplicación por un número natural</h4>
+<p>Si el segundo número natural tiene expresión en base diez <img src="https://latex.codecogs.com/png.latex?B%20=%20%5Csum_%7Bk=0%7D%5E%7Bm%7D%20b_k%20%5Ccdot%2010%5Ek">, por la propiedad distributiva el producto <img src="https://latex.codecogs.com/png.latex?A%20%5Ctimes%20B"> se obtiene sumando los términos de la forma:</p>
+<p><img src="https://latex.codecogs.com/png.latex?(A%20%5Ctimes%20b_k)%20%5Ctimes%2010%5Ek%20%5Cquad%20%5Ctext%7Bpara%20%7D%20k%20=%200,%201,%202,%20%5Cdots,%20m"></p>
+<p>Usa los controles para ver cómo va apareciendo cada cifra <img src="https://latex.codecogs.com/png.latex?b_k"> de derecha a izquierda, multiplicando al primer número y por su respectiva potencia <img src="https://latex.codecogs.com/png.latex?10%5Ek">.</p>
+<div id="mult-pow10-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 980px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
 
-  <!-- Panel de entrada de números -->
+  <!-- Entrada de datos -->
   <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
-    <div style="flex: 1; min-width: 160px;">
-      <label for="inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer término (Multiplicando)</label>
-      <input id="inp-a" type="text" inputmode="numeric" value="30258" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    <div style="flex: 1; min-width: 170px;">
+      <label for="mp-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer número (A)</label>
+      <input id="mp-inp-a" type="text" inputmode="numeric" value="30258" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
     </div>
-    <div style="flex: 1; min-width: 160px;">
-      <label for="inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo término (Multiplicador)</label>
-      <input id="inp-b" type="text" inputmode="numeric" value="4587" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    <div style="flex: 1; min-width: 170px;">
+      <label for="mp-inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo número (B)</label>
+      <input id="mp-inp-b" type="text" inputmode="numeric" value="4587" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
     </div>
-    <button id="btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
+    <button id="mp-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
   </div>
 
-  <div id="error-msg" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
+  <div id="mp-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
 
-  <!-- Controles de animación -->
+  <!-- Controles de reproducción -->
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <span id="step-indicator" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <span id="mp-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
       <label style="font-size: 0.9rem; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;">
-        <input type="checkbox" id="chk-zeros"> Mostrar ceros de posición
+        <input type="checkbox" id="mp-chk-zeros" checked=""> Mostrar ceros de 10<sup>k</sup> en la columna
       </label>
     </div>
 
     <div style="display: flex; gap: 8px;">
-      <button id="btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
-      <button id="btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
-      <button id="btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
-      <button id="btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+      <button id="mp-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
+      <button id="mp-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
+      <button id="mp-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
+      <button id="mp-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
     </div>
   </div>
 
-  <!-- Explicación dinámica del paso -->
-  <div id="step-explanation" style="min-height: 54px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+  <!-- Explicación dinámica -->
+  <div id="mp-desc" style="min-height: 56px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
 
-  <!-- Área visual de cálculo -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start;">
+  <!-- Paneles gemelos -->
+  <div style="display: grid; grid-template-columns: minmax(270px, 0.9fr) minmax(380px, 1.35fr); gap: 20px; align-items: start;">
     
-    <!-- Panel Izquierdo: Algoritmo vertical con aparición progresiva de cifras -->
+    <!-- Panel Izquierdo: Algoritmo vertical con aparición de cifras -->
     <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
-      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 12px;">Multiplicación en columna</div>
-      <div id="board-classic" style="font-family: 'Courier New', Consolas, monospace; font-size: 1.35rem; text-align: right; letter-spacing: 3px; line-height: 1.65; width: max-content; min-width: 100%; padding-right: 8px; box-sizing: border-box;"></div>
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 12px;">1. Algoritmo en columna</div>
+      <div id="mp-board-classic" style="font-family: 'Courier New', Consolas, monospace; font-size: 1.32rem; text-align: right; letter-spacing: 2.5px; line-height: 1.65; width: max-content; min-width: 100%; padding-right: 6px; box-sizing: border-box;"></div>
     </div>
 
-    <!-- Panel Derecho: Desglose de cada cifra por el primer término -->
+    <!-- Panel Derecho: Desarrollo por potencias 10^k -->
     <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
-      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 12px;">Operaciones paso a paso</div>
-      <div id="board-steps" style="font-family: 'Courier New', Consolas, monospace; font-size: 1rem; line-height: 1.8;"></div>
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 12px;">2. Producto por cada cifra y potencia 10<sup>k</sup></div>
+      <div id="mp-board-powers" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
   </div>
+
+  <!-- Banda inferior: Expansión en potencias de 10 del multiplicador B -->
+  <div style="margin-top: 20px; padding: 14px 18px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;">
+    <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #1e40af; margin-bottom: 6px;">3. Descomposición distributiva acumulada</div>
+    <div id="mp-poly-box" style="font-family: 'Courier New', Consolas, monospace; font-size: 1rem; color: #0f172a; line-height: 1.7; overflow-x: auto;"></div>
+  </div>
+
 </div>
 
 <script>
 (function() {
   const palette = ["#dc2626", "#d97706", "#059669", "#7c3aed", "#2563eb", "#db2777", "#0d9488", "#ea580c"];
-  
+
   let strA = "30258";
   let strB = "4587";
-  let currentStep = 1; // 1..k son las cifras de derecha a izquierda; k+1 es la suma total
+  let currentStep = 1; // 1..k revela cada cifra b_{m} con 10^m; k+1 muestra la suma total
   let timer = null;
 
-  const inpA = document.getElementById("inp-a");
-  const inpB = document.getElementById("inp-b");
-  const errorMsg = document.getElementById("error-msg");
-  const chkZeros = document.getElementById("chk-zeros");
-  const stepIndicator = document.getElementById("step-indicator");
-  const stepExplanation = document.getElementById("step-explanation");
-  const boardClassic = document.getElementById("board-classic");
-  const boardSteps = document.getElementById("board-steps");
-  const btnPrev = document.getElementById("btn-prev");
-  const btnNext = document.getElementById("btn-next");
-  const btnPlay = document.getElementById("btn-play");
-  const btnReset = document.getElementById("btn-reset");
-  const btnCalc = document.getElementById("btn-calc");
+  const inpA = document.getElementById("mp-inp-a");
+  const inpB = document.getElementById("mp-inp-b");
+  const errBox = document.getElementById("mp-error");
+  const chkZeros = document.getElementById("mp-chk-zeros");
+  const badge = document.getElementById("mp-badge");
+  const desc = document.getElementById("mp-desc");
+  const boardClassic = document.getElementById("mp-board-classic");
+  const boardPowers = document.getElementById("mp-board-powers");
+  const polyBox = document.getElementById("mp-poly-box");
+  const btnPrev = document.getElementById("mp-btn-prev");
+  const btnNext = document.getElementById("mp-btn-next");
+  const btnPlay = document.getElementById("mp-btn-play");
+  const btnReset = document.getElementById("mp-btn-reset");
+  const btnCalc = document.getElementById("mp-btn-calc");
 
-  function stopAutoPlay() {
+  function stopAuto() {
     if (timer) {
       clearInterval(timer);
       timer = null;
@@ -3510,20 +3523,20 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
     return strB.length === 1 ? 1 : strB.length + 1;
   }
 
-  function loadNumbers() {
-    stopAutoPlay();
-    const cleanA = sanitizeNatural(inpA.value);
-    const cleanB = sanitizeNatural(inpB.value);
+  function loadInputs() {
+    stopAuto();
+    const cA = sanitizeNatural(inpA.value);
+    const cB = sanitizeNatural(inpB.value);
 
-    if (cleanA === null || cleanB === null) {
-      errorMsg.style.display = "block";
-      errorMsg.textContent = "Por favor, introduce únicamente números naturales válidos (dígitos del 0 al 9, sin espacios ni signos).";
+    if (cA === null || cB === null) {
+      errBox.style.display = "block";
+      errBox.textContent = "Por favor, introduce únicamente números naturales válidos (dígitos del 0 al 9).";
       return;
     }
 
-    errorMsg.style.display = "none";
-    strA = cleanA;
-    strB = cleanB;
+    errBox.style.display = "none";
+    strA = cA;
+    strB = cB;
     inpA.value = strA;
     inpB.value = strB;
     currentStep = 1;
@@ -3538,134 +3551,164 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
     const showZeros = chkZeros.checked;
     const isSumStep = currentStep > k;
 
-    stepIndicator.textContent = `Paso ${currentStep} de${maxStep}`;
+    badge.textContent = `Paso ${currentStep} de${maxStep}`;
 
-    // Construir fila del multiplicador revelando cifras de derecha a izquierda
-    // Las cifras aún no reveladas usan visibility:hidden para conservar la posición exacta de columna
-    let multiplierHtml = `<span style="color:#64748b;">× </span>`;
+    // 1. Construir multiplicador con cifras que van apareciendo de derecha a izquierda
+    let multRowHtml = `<span style="color:#64748b;">× </span>`;
     for (let idx = 0; idx < k; idx++) {
-      const posFromRight = k - 1 - idx; // 0 = unidades, 1 = decenas...
+      const m = k - 1 - idx; // exponente de 10^m (0 = última cifra, 1 = penúltima...)
       const digit = strB[idx];
-      const revealed = isSumStep || posFromRight < currentStep;
-      const isCurrentActive = !isSumStep && posFromRight === (currentStep - 1);
-      const color = palette[posFromRight % palette.length];
+      const isRevealed = isSumStep || m < currentStep;
+      const isActive = !isSumStep && m === (currentStep - 1);
+      const color = palette[m % palette.length];
 
-      if (!revealed) {
-        multiplierHtml += `<span style="visibility:hidden;">${digit}</span>`;
-      } else if (isCurrentActive) {
-        multiplierHtml += `<span style="color:${color}; font-weight:bold; text-decoration:underline;">${digit}</span>`;
+      if (!isRevealed) {
+        multRowHtml += `<span style="visibility:hidden;">${digit}</span>`;
+      } else if (isActive) {
+        multRowHtml += `<span style="color:${color}; font-weight:bold; text-decoration:underline; background:#fef3c7; border-radius:3px;">${digit}</span>`;
       } else {
-        multiplierHtml += `<span style="color:${isSumStep ? '#0f172a' : color}; font-weight:bold;">${digit}</span>`;
+        multRowHtml += `<span style="color:${isSumStep ? '#0f172a' : color}; font-weight:bold;">${digit}</span>`;
       }
     }
 
-    // Construir productos parciales y desglose lateral
-    let partialsClassicHtml = "";
-    let stepsBreakdownHtml = "";
+    // 2. Construir filas de productos parciales y tarjetas de potencias 10^m
+    let partialsHtml = "";
+    let powersCardsHtml = "";
+    let distTerms = [];
 
     const revealedCount = isSumStep ? k : currentStep;
 
     for (let m = 0; m < revealedCount; m++) {
       const digitChar = strB[k - 1 - m];
       const digitBig = BigInt(digitChar);
-      const prod = (bigA * digitBig).toString();
+      const baseProdBig = bigA * digitBig;
+      const baseProdStr = baseProdBig.toString();
+      const shiftedProdStr = (baseProdBig * (10n ** BigInt(m))).toString();
       const color = palette[m % palette.length];
       const isActiveRow = !isSumStep && m === (currentStep - 1);
 
-      // Ceros de desplazamiento a la derecha
+      // En el algoritmo en columna: si baseProdBig === 0n y m > 0, cuidamos el ancho de columna
       const zerosStr = "0".repeat(m);
-      const zerosSpan = m > 0
-        ? `<span style="${showZeros ? 'color:#94a3b8; font-weight:normal;' : 'visibility:hidden;'}">${zerosStr}</span>`
-        : "";
+      let rowClassicContent = "";
+      if (m === 0) {
+        rowClassicContent = baseProdStr;
+      } else {
+        const zeroSpan = `<span style="${showZeros ? 'color:#94a3b8; font-weight:normal;' : 'visibility:hidden;'}">${zerosStr}</span>`;
+        rowClassicContent = `${baseProdStr}${zeroSpan}`;
+      }
 
-      partialsClassicHtml += `
-        <div style="color:${color}; font-weight:${isActiveRow ? 'bold' : '600'}; background:${isActiveRow ? '#f1f5f9' : 'transparent'}; border-radius:4px;">
-          ${prod}${zerosSpan}
-        </div>`;
+      partialsHtml += `
+        <div style="color:${color}; font-weight:${isActiveRow ? 'bold' : '600'}; background:${isActiveRow ? '#eff6ff' : 'transparent'}; border-radius:4px;">
+          ${rowClassicContent}
+        </div>
+      `;
 
-      // Explicación en el panel derecho
-      const factor10 = m === 0 ? "" : ` × 1${"0".repeat(m)}`;
-      const fullVal = (bigA * digitBig * (10n ** BigInt(m))).toString();
-      stepsBreakdownHtml += `
-        <div style="padding: 4px 8px; border-radius: 4px; background: ${isActiveRow ? '#e2e8f0' : 'transparent'};">
-          <span style="color:${color}; font-weight:bold;">• Cifra ${digitChar}:</span>${strA} × <strong style="color:${color};">${digitChar}</strong> = <strong>${prod}</strong>${m > 0 ? `<span style="color:#475569;"> → (${prod}${factor10} = <b>${fullVal}</b>)</span>` : ""}
-        </div>`;
+      // Tarjeta en el panel derecho mostrando explícitamente × 10^m
+      powersCardsHtml += `
+        <div style="padding: 9px 12px; border-radius: 8px; background: ${isActiveRow ? '#eff6ff' : '#ffffff'}; border: 1px solid ${isActiveRow ? '#93c5fd' : '#e2e8f0'}; font-family: 'Courier New', Consolas, monospace; font-size: 0.96rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span>
+              <strong style="color:${color};">[k = ${m}]</strong>
+              (${strA} × <strong style="color:${color};">${digitChar}</strong>) × <strong>10<sup>${m}</sup></strong>
+            </span>
+            <span>
+              = ${baseProdStr} × 10<sup>${m}</sup> = <strong style="color:${color};">${shiftedProdStr}</strong>
+            </span>
+          </div>
+        </div>
+      `;
+
+      distTerms.push(`<span style="${isActiveRow ? 'background:#dbeafe; padding:2px 5px; border-radius:4px;' : ''}"><b style="color:${color};">${digitChar}</b>·10<sup>${m}</sup></span>`);
     }
 
-    // Fila de suma total
+    // 3. Fila de resultado total si estamos en el paso final (o si k === 1)
     let totalClassicHtml = "";
+    const exactTotal = (bigA * bigB).toString();
+
     if (isSumStep || k === 1) {
-      const totalStr = (bigA * bigB).toString();
       if (k > 1) {
         totalClassicHtml = `
           <div style="border-top: 2px solid #0f172a; margin-top: 6px; padding-top: 4px; font-weight: bold; color: #1d4ed8;">
-            ${totalStr}
-          </div>`;
-        stepsBreakdownHtml += `
-          <hr style="border:0; border-top:1px solid #cbd5e1; margin:10px 0;">
-          <div style="font-weight:bold; color:#1d4ed8; font-size:1.08rem;">
-            Suma total = ${totalStr}
-          </div>`;
+            ${exactTotal}
+          </div>
+        `;
       }
+      powersCardsHtml += `
+        <div style="margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; font-family: 'Courier New', Consolas, monospace; font-weight: bold; color: #1d4ed8; font-size: 1.03rem;">
+          Suma de todos los productos parciales = ${exactTotal}
+        </div>
+      `;
     }
 
     boardClassic.innerHTML = `
       <div style="color:#0f172a; font-weight:600;">${strA}</div>
       <div style="border-bottom: 2px solid #0f172a; padding-bottom: 4px; margin-bottom: 6px;">
-        ${multiplierHtml}
+        ${multRowHtml}
       </div>
-      ${partialsClassicHtml}${totalClassicHtml}
+      ${partialsHtml}${totalClassicHtml}
     `;
 
-    boardSteps.innerHTML = stepsBreakdownHtml;
+    boardPowers.innerHTML = powersCardsHtml;
 
-    // Texto explicativo superior
+    // 4. Banda inferior con la identidad distributiva
+    const reversedTerms = [...distTerms].reverse().join(" + ");
+    if (isSumStep || k === 1) {
+      polyBox.innerHTML = `
+        <div>${strA} × (${reversedTerms}) = <strong style="color:#1d4ed8;">${exactTotal}</strong></div>
+      `;
+    } else {
+      const remainingCount = k - currentStep;
+      const dots = remainingCount > 0 ? `<span style="color:#94a3b8;">... + </span>` : "";
+      polyBox.innerHTML = `
+        <div>${strA} × (${dots}${reversedTerms})</div>
+      `;
+    }
+
+    // 5. Descripción superior del paso actual
     if (!isSumStep) {
       const m = currentStep - 1;
       const digitChar = strB[k - 1 - m];
-      const prod = (bigA * BigInt(digitChar)).toString();
+      const baseProdStr = (bigA * BigInt(digitChar)).toString();
+      const shiftedProdStr = (bigA * BigInt(digitChar) * (10n ** BigInt(m))).toString();
       const color = palette[m % palette.length];
-      const posNames = ["las unidades", "las decenas", "las centenas", "las unidades de mil", "las decenas de mil", "las centenas de mil"];
-      const posLabel = m < posNames.length ? posNames[m] : `la posición 10<sup>${m}</sup>`;
 
       if (m === 0) {
-        stepExplanation.innerHTML = `Aparece la última cifra del multiplicador (<strong style="color:${color};">${digitChar}</strong>, en${posLabel}) y la multiplicamos por el primer término: <b>${strA} × ${digitChar} =${prod}</b>.`;
+        desc.innerHTML = `Aparece la última cifra del segundo número (<strong style="color:${color};">${digitChar}</strong>) y multiplicamos por el primer número y por <b>10<sup>0</sup> = 1</b>: <code>(${strA} ×${digitChar}) × 10<sup>0</sup> = ${baseProdStr} × 1 = <b>${shiftedProdStr}</b></code>.`;
       } else {
-        stepExplanation.innerHTML = `Aparece la siguiente cifra a la izquierda (<strong style="color:${color};">${digitChar}</strong>, en ${posLabel}). Multiplicamos <b>${strA} × ${digitChar} =${prod}</b> y desplazamos <b>${m}</b>${m === 1 ? 'posición' : 'posiciones'} a la izquierda (equivale a multiplicar por 1${"0".repeat(m)}).`;
+        desc.innerHTML = `Aparece la siguiente cifra a la izquierda (<strong style="color:${color};">${digitChar}</strong>) y multiplicamos por el primer número y por <b>10<sup>${m}</sup></b>: <code>(${strA} ×${digitChar}) × 10<sup>${m}</sup> =${baseProdStr} × 10<sup>${m}</sup> = <b>${shiftedProdStr}</b></code> (lo que desplaza el producto <b>${m}</b>${m === 1 ? 'lugar' : 'lugares'} a la izquierda).`;
       }
     } else {
-      const totalStr = (bigA * bigB).toString();
-      stepExplanation.innerHTML = `<strong>Resultado final:</strong> Con todas las cifras de <b>${strB}</b> multiplicadas, sumamos las columnas de los productos parciales y obtenemos <b>${totalStr}</b>.`;
+      desc.innerHTML = `<strong>Suma final:</strong> Habiendo multiplicado <b>${strA}</b> por cada término <b style="color:#1e40af;">b<sub>k</sub>·10<sup>k</sup></b> del segundo número, sumamos todos los resultados parciales y obtenemos <strong style="color:#1d4ed8;">${exactTotal}</strong>.`;
     }
 
     btnPrev.disabled = currentStep === 1;
     btnNext.disabled = currentStep === maxStep;
   }
 
-  btnCalc.addEventListener("click", loadNumbers);
-  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadNumbers(); });
-  inpB.addEventListener("keydown", e => { if (e.key === "Enter") loadNumbers(); });
+  btnCalc.addEventListener("click", loadInputs);
+  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+  inpB.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
   chkZeros.addEventListener("change", render);
 
   btnNext.addEventListener("click", () => {
-    stopAutoPlay();
+    stopAuto();
     if (currentStep < totalSteps()) { currentStep++; render(); }
   });
 
   btnPrev.addEventListener("click", () => {
-    stopAutoPlay();
+    stopAuto();
     if (currentStep > 1) { currentStep--; render(); }
   });
 
   btnReset.addEventListener("click", () => {
-    stopAutoPlay();
+    stopAuto();
     currentStep = 1;
     render();
   });
 
   btnPlay.addEventListener("click", () => {
     if (timer) {
-      stopAutoPlay();
+      stopAuto();
       return;
     }
     if (currentStep === totalSteps()) currentStep = 1;
@@ -3676,9 +3719,9 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
         currentStep++;
         render();
       } else {
-        stopAutoPlay();
+        stopAuto();
       }
-    }, 2200);
+    }, 2500);
   });
 
   render();
