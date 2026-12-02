@@ -2922,6 +2922,351 @@ $$\begin{array}{lllllll}
 0 & 9 & 5 & 0 & 5 & 1 &
 \end{array}$$ es decir, $92873+2178=95051.$
 
+Introduce dos números naturales y avanza paso a paso para observar cómo se alinean las posiciones, cómo se suman las columnas de derecha a izquierda y cómo se trasladan las **llevadas (acarreos)** a la columna siguiente.
+
+```{=html}
+<div id="add-interactive" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 880px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+
+  <!-- Panel de entrada -->
+  <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
+    <div style="flex: 1; min-width: 160px;">
+      <label for="add-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer sumando</label>
+      <input id="add-inp-a" type="text" inputmode="numeric" value="38765" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <div style="flex: 1; min-width: 160px;">
+      <label for="add-inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo sumando</label>
+      <input id="add-inp-b" type="text" inputmode="numeric" value="9458" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <button id="add-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
+  </div>
+
+  <div id="add-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
+
+  <!-- Controles de reproducción -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <span id="add-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
+      <label style="font-size: 0.9rem; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="add-chk-zeros"> Completar con ceros a la izquierda
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <button id="add-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
+      <button id="add-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
+      <button id="add-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
+      <button id="add-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- Explicación dinámica -->
+  <div id="add-desc" style="min-height: 54px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+
+  <!-- Tableros -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start;">
+    
+    <!-- Panel Izquierdo: Suma vertical con fila de llevadas -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">Suma en columna</div>
+      <div id="add-board-grid" style="display: flex; justify-content: flex-end; min-width: max-content;"></div>
+    </div>
+
+    <!-- Panel Derecho: Registro de operaciones por posición -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">Desglose por columna</div>
+      <div id="add-board-log" style="font-family: 'Courier New', Consolas, monospace; font-size: 0.98rem; line-height: 1.8;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  let strA = "38765";
+  let strB = "9458";
+  let colsData = [];
+  let currentStep = 0; // 0 = alineación inicial, 1..N = columnas de derecha a izquierda, N+1 = resultado final
+  let timer = null;
+
+  const inpA = document.getElementById("add-inp-a");
+  const inpB = document.getElementById("add-inp-b");
+  const errBox = document.getElementById("add-error");
+  const chkZeros = document.getElementById("add-chk-zeros");
+  const badge = document.getElementById("add-badge");
+  const desc = document.getElementById("add-desc");
+  const boardGrid = document.getElementById("add-board-grid");
+  const boardLog = document.getElementById("add-board-log");
+  const btnPrev = document.getElementById("add-btn-prev");
+  const btnNext = document.getElementById("add-btn-next");
+  const btnPlay = document.getElementById("add-btn-play");
+  const btnReset = document.getElementById("add-btn-reset");
+  const btnCalc = document.getElementById("add-btn-calc");
+
+  const posShort = ["U", "D", "C", "UM", "DM", "CM", "UMi", "DMi", "CMi"];
+  const posFull = [
+    " las unidades",
+    " las decenas",
+    " las centenas",
+    " las unidades de mil",
+    " las decenas de mil",
+    " las centenas de mil",
+    " las unidades de millón"
+  ];
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btnPlay.textContent = "▶ Reproducir";
+    }
+  }
+
+  function sanitize(val) {
+    const clean = val.trim();
+    if (!/^\d+$/.test(clean)) return null;
+    return clean.replace(/^0+(?=\d)/, "");
+  }
+
+  function computeColumns() {
+    const maxLen = Math.max(strA.length, strB.length);
+    colsData = [];
+    let carry = 0;
+
+    for (let m = 0; m < maxLen; m++) {
+      const hasA = m < strA.length;
+      const hasB = m < strB.length;
+      const dA = hasA ? Number(strA[strA.length - 1 - m]) : 0;
+      const dB = hasB ? Number(strB[strB.length - 1 - m]) : 0;
+      const carryIn = carry;
+      const sum = carryIn + dA + dB;
+      const digitOut = sum % 10;
+      const carryOut = Math.floor(sum / 10);
+
+      colsData.push({
+        pos: m,
+        hasA,
+        hasB,
+        dA,
+        dB,
+        carryIn,
+        sum,
+        digitOut,
+        carryOut,
+        isExtraCarry: false
+      });
+
+      carry = carryOut;
+    }
+
+    if (carry > 0) {
+      colsData.push({
+        pos: maxLen,
+        hasA: false,
+        hasB: false,
+        dA: 0,
+        dB: 0,
+        carryIn: carry,
+        sum: carry,
+        digitOut: carry,
+        carryOut: 0,
+        isExtraCarry: true
+      });
+    }
+  }
+
+  function totalSteps() {
+    // Paso 0 (alineación) + cada columna en colsData + paso final de resumen
+    return colsData.length + 2;
+  }
+
+  function loadNumbers() {
+    stopAuto();
+    const cA = sanitize(inpA.value);
+    const cB = sanitize(inpB.value);
+    if (cA === null || cB === null) {
+      errBox.style.display = "block";
+      errBox.textContent = "Por favor, introduce únicamente números naturales válidos (dígitos del 0 al 9).";
+      return;
+    }
+    errBox.style.display = "none";
+    strA = cA;
+    strB = cB;
+    inpA.value = strA;
+    inpB.value = strB;
+    computeColumns();
+    currentStep = 0;
+    render();
+  }
+
+  function getPosHeader(m) {
+    return m < posShort.length ? posShort[m] : `10<sup>${m}</sup>`;
+  }
+
+  function getPosName(m) {
+    return m < posFull.length ? posFull[m] : ` la posición 10<sup>${m}</sup>`;
+  }
+
+  function render() {
+    const maxStep = totalSteps() - 1;
+    const isInit = currentStep === 0;
+    const isFinal = currentStep === maxStep;
+    const activeColIdx = (!isInit && !isFinal) ? (currentStep - 1) : -1;
+    const padZeros = chkZeros.checked;
+
+    badge.textContent = `Paso ${currentStep + 1} de${totalSteps()}`;
+
+    const numCols = colsData.length; // de derecha (0) a izquierda (numCols - 1)
+
+    // Columna del signo '+'
+    let colsHtml = `
+      <div style="display: flex; flex-direction: column; align-items: center; margin-right: 6px; font-family: 'Courier New', Consolas, monospace; font-size: 1.4rem;">
+        <div style="height: 1.4rem;"></div>
+        <div style="height: 1.7rem;"></div>
+        <div style="height: 2.1rem;"></div>
+        <div style="height: 2.1rem; display: flex; align-items: center; color: #2563eb; font-weight: bold;">+</div>
+        <div style="border-top: 2px solid transparent; height: 2.3rem;"></div>
+      </div>
+    `;
+
+    // Renderizar columnas de izquierda (numCols - 1) a derecha (0)
+    for (let m = numCols - 1; m >= 0; m--) {
+      const c = colsData[m];
+      const isCurrent = m === activeColIdx;
+      const isComputed = isFinal || m < activeColIdx || isCurrent;
+      // La llevada que llega a la columna m fue generada por la columna m - 1
+      const carryVisible = m > 0 && colsData[m - 1].carryOut > 0 && (isFinal || (m - 1) <= activeColIdx);
+      const carryJustCreated = m > 0 && colsData[m - 1].carryOut > 0 && (m - 1) === activeColIdx;
+
+      const colBg = isCurrent ? "#dbeafe" : "transparent";
+      const colBorder = isCurrent ? "1px solid #93c5fd" : "1px solid transparent";
+
+      let dispA = "";
+      if (c.hasA) dispA = c.dA;
+      else if (!c.isExtraCarry && padZeros) dispA = `<span style="color:#94a3b8;">0</span>`;
+
+      let dispB = "";
+      if (c.hasB) dispB = c.dB;
+      else if (!c.isExtraCarry && padZeros) dispB = `<span style="color:#94a3b8;">0</span>`;
+
+      const carryText = carryVisible
+        ? `<span style="color: #dc2626; font-weight: bold; font-size: 1rem; ${carryJustCreated ? 'background:#fee2e2; padding:1px 5px; border-radius:999px;' : ''}">+${c.carryIn}</span>`
+        : "";
+
+      const resText = isComputed
+        ? `<span style="color: ${isFinal ? '#1d4ed8' : (isCurrent ? '#1e40af' : '#0f172a')}; font-weight: bold;">${c.digitOut}</span>`
+        : "";
+
+      colsHtml += `
+        <div style="display: flex; flex-direction: column; align-items: center; width: 2.4rem; background: ${colBg}; border:${colBorder}; border-radius: 6px; font-family: 'Courier New', Consolas, monospace; font-size: 1.4rem; transition: background 0.25s;">
+          <div style="height: 1.4rem; font-size: 0.72rem; font-family: system-ui, sans-serif; color: #64748b; font-weight: 600; display: flex; align-items: center;">${getPosHeader(m)}</div>
+          <div style="height: 1.7rem; display: flex; align-items: center; justify-content: center;">${carryText}</div>
+          <div style="height: 2.1rem; display: flex; align-items: center; justify-content: center; color: #0f172a; font-weight: 600;">${dispA}</div>
+          <div style="height: 2.1rem; display: flex; align-items: center; justify-content: center; color: #0f172a; font-weight: 600;">${dispB}</div>
+          <div style="width: 100%; border-top: 2px solid #0f172a; height: 2.3rem; display: flex; align-items: center; justify-content: center;">${resText}</div>
+        </div>
+      `;
+    }
+
+    boardGrid.innerHTML = colsHtml;
+
+    // Construir registro lateral
+    let logHtml = "";
+    const shownCount = isInit ? 0 : (isFinal ? numCols : activeColIdx + 1);
+
+    if (isInit) {
+      logHtml = `<div style="color:#64748b; font-family: system-ui, sans-serif;">Haz clic en <b>Siguiente →</b> o <b>▶ Reproducir</b> para comenzar por la columna de las unidades.</div>`;
+    } else {
+      for (let m = 0; m < shownCount; m++) {
+        const c = colsData[m];
+        const isRowActive = m === activeColIdx;
+        let expr = "";
+        if (c.isExtraCarry) {
+          expr = `Bajamos la llevada <b>${c.carryIn}</b> → <b>${c.digitOut}</b>`;
+        } else {
+          const parts = [];
+          if (c.carryIn > 0) parts.push(`<span style="color:#dc2626; font-weight:bold;">${c.carryIn}</span>`); parts.push(`${c.dA}`);
+          parts.push(`${c.dB}`); expr = `${parts.join(" + ")} = <b>${c.sum}</b> → escribimos <b>${c.digitOut}</b>` +
+                 (c.carryOut > 0 ? `, llevamos <b style="color:#dc2626;">${c.carryOut}</b>` : "");
+        }
+        logHtml += `
+          <div style="padding: 4px 8px; border-radius: 4px; background: ${isRowActive ? '#dbeafe' : 'transparent'};">
+            <span style="color:#475569; font-weight:bold;">[${getPosHeader(m)}]</span>${expr}
+          </div>
+        `;
+      }
+      if (isFinal) {
+        const totalBig = (BigInt(strA) + BigInt(strB)).toString();
+        logHtml += `
+          <hr style="border:0; border-top:1px solid #cbd5e1; margin:10px 0;">
+          <div style="font-weight:bold; color:#1d4ed8; font-size:1.08rem;">
+            Total: ${strA} + ${strB} =${totalBig}
+          </div>
+        `;
+      }
+    }
+    boardLog.innerHTML = logHtml;
+
+    // Texto explicativo superior
+    if (isInit) {
+      desc.innerHTML = `<strong>Alineación posicional:</strong> Ubicamos <b>${strA}</b> y <b>${strB}</b> alineados por la derecha (unidades bajo unidades, decenas bajo decenas).`;
+    } else if (isFinal) {
+      const totalBig = (BigInt(strA) + BigInt(strB)).toString();
+      desc.innerHTML = `<strong>Suma completada:</strong> Todas las columnas han sido sumadas. El resultado final es <b style="color:#1d4ed8;">${totalBig}</b>.`; } else { const c = colsData[activeColIdx]; if (c.isExtraCarry) { desc.innerHTML = `En${getPosName(c.pos)} ya no quedan cifras en los sumandos, así que bajamos directamente el <strong style="color:#dc2626;">${c.carryIn}</strong> que llevábamos.`;
+      } else {
+        const carryPhrase = c.carryIn > 0 ? `<strong style="color:#dc2626;">${c.carryIn}</strong> (que llevábamos) + ` : ""; const nextCarryPhrase = c.carryOut > 0 ? ` Escribimos <b>${c.digitOut}</b> abajo y llevamos <strong style="color:#dc2626;">+${c.carryOut}</strong> a${getPosName(c.pos + 1)}.` : ` Escribimos <b>${c.digitOut}</b> abajo (no llevamos nada).`;
+        desc.innerHTML = `Sumamos${getPosName(c.pos)}:${carryPhrase}<b>${c.dA} +${c.dB} = ${c.sum}</b>.${nextCarryPhrase}`;
+      }
+    }
+
+    btnPrev.disabled = currentStep === 0;
+    btnNext.disabled = currentStep === maxStep;
+  }
+
+  btnCalc.addEventListener("click", loadNumbers);
+  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadNumbers(); });
+  inpB.addEventListener("keydown", e => { if (e.key === "Enter") loadNumbers(); });
+  chkZeros.addEventListener("change", render);
+
+  btnNext.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep < totalSteps() - 1) { currentStep++; render(); }
+  });
+
+  btnPrev.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep > 0) { currentStep--; render(); }
+  });
+
+  btnReset.addEventListener("click", () => {
+    stopAuto();
+    currentStep = 0;
+    render();
+  });
+
+  btnPlay.addEventListener("click", () => {
+    if (timer) {
+      stopAuto();
+      return;
+    }
+    if (currentStep === totalSteps() - 1) currentStep = 0;
+    render();
+    btnPlay.textContent = "⏸ Pausar";
+    timer = setInterval(() => {
+      if (currentStep < totalSteps() - 1) {
+        currentStep++;
+        render();
+      } else {
+        stopAuto();
+      }
+    }, 2200);
+  });
+
+  computeColumns();
+  render();
+})();
+</script>
+```
+
 Ahora, para multiplicar dos números en base $10$, de la propiedad distributiva se sigue que basta tener un algoritmo para multiplicar cualquier número natural por un número natural entre $0$ y $9$. Por ejemplo, si tenemos dos números naturales con escrituras en base $10$, $$n=a_{k}a_{k-1} \cdots a_{1}a_{0}$$ y $$m=b_{s}b_{s-1} \cdots b_{1}b_{0},$$ la multiplicación $$n \cdot m=(a_{k} \cdot 10^{k}+a_{k-1} \cdot 10^{k-1}+ \cdots +a_{1} \cdot 10^{1}+a_{0} \cdot 10^{0}) \cdot (b_{s} \cdot 10^{s}+b_{s-1} \cdot 10^{s-1}+ \cdots +b_{1} \cdot 10^{1}+b_{0} \cdot 10^{0}),$$ y de la propiedad distributiva, $$n \cdot m=n \cdot (b_{s} \cdot 10^{s})+n \cdot (b_{s-1} \cdot 10^{s-1})+ \cdots + n \cdot (b_{1} \cdot 10^{1})+ n \cdot (b_{0} \cdot 10^{0}).$$
 Ya que tenemos un algoritmo para sumar números en base $10$, de esta última igualdad se sigue que un algoritmo para la multiplicación en base $10$ es consecuencia de un algoritmo para la multiplicación en base $10$ por números de la forma $a \cdot 10^{t}$ con $0 \leq a \leq 9$.
 
