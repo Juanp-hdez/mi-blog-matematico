@@ -2325,7 +2325,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 <h4 class="anchored" data-anchor-id="representación-gráfica-de-los-números-naturales"><span style="color: #e92121;">Representación gráfica de los números naturales</span></h4>
 <p>Observe que <img src="https://latex.codecogs.com/png.latex?0%20%3C%20n"> para todo <img src="https://latex.codecogs.com/png.latex?n%20%5Cin%20%5Cmathbb%7BN%7D%20%5Csetminus%20%5C%7B0%5C%7D">, y que si <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> son tales que <img src="https://latex.codecogs.com/png.latex?n%20%3C%20m">, entonces <img src="https://latex.codecogs.com/png.latex?S(n)%20%3C%20S(m)">.</p>
 <p>Vamos a representar los números naturales de izquierda a derecha comenzando con el menor que es el <img src="https://latex.codecogs.com/png.latex?0"> y continuando con sus sucesores, como muestra la siguiente figura:</p>
-<div id="ccd9e8b5" class="cell" data-execution_count="1">
+<div id="9d65480a" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2335,7 +2335,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 </div>
 </div>
 <p>En general, dados <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> con <img src="https://latex.codecogs.com/png.latex?n%20%3Cm">, gráficamente los representaremos con <img src="https://latex.codecogs.com/png.latex?m"> a la derecha de <img src="https://latex.codecogs.com/png.latex?n">, como muestra la siguiente figura:</p>
-<div id="0dcf2111" class="cell" data-execution_count="2">
+<div id="1b28b707" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2667,7 +2667,10 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
 <section id="ejemplo-4" class="level4">
 <h4 class="anchored" data-anchor-id="ejemplo-4"><span style="color: #e92121;">Ejemplo</span></h4>
 <p>Sumemos los números en base <img src="https://latex.codecogs.com/png.latex?10">, <img src="https://latex.codecogs.com/png.latex?n=92873"> y <img src="https://latex.codecogs.com/png.latex?m=2178">. Siguiendo el algoritmo anterior, tenemos que <img src="https://latex.codecogs.com/png.latex?3+8=1%20%5Ccdot%2010+1">, <img src="https://latex.codecogs.com/png.latex?7+7+1=1%20%5Ccdot%2010+5">, <img src="https://latex.codecogs.com/png.latex?8+1+1=1%20%5Ccdot%2010%20+0">, <img src="https://latex.codecogs.com/png.latex?2+2+1=%200%20%5Ccdot%2010+5"> y <img src="https://latex.codecogs.com/png.latex?9+0=0%20%5Ccdot%2010%20+9">, por lo tanto, <img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Barray%7D%7Blllllll%7D%0A&amp;%209%20&amp;%202%20&amp;%208%20&amp;%207%20&amp;%203%20&amp;%20+%20%5C%5C%0A&amp;%200%20&amp;%202%20&amp;%201%20&amp;%207%20&amp;%208%20&amp;%20%5C%5C%20%5Chline%0A0%20&amp;%209%20&amp;%205%20&amp;%200%20&amp;%205%20&amp;%201%20&amp;%0A%5Cend%7Barray%7D"> es decir, <img src="https://latex.codecogs.com/png.latex?92873+2178=95051."></p>
-<p>Introduce dos números naturales y avanza paso a paso. En el panel derecho observarás cómo la suma <img src="https://latex.codecogs.com/png.latex?S"> de cada columna se descompone mediante el <strong>algoritmo de la división entre <img src="https://latex.codecogs.com/png.latex?10"></strong>:</p>
+</section>
+<section id="ejemplo-interactivo-de-suma-en-base-10" class="level4">
+<h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-suma-en-base-10"><span style="color: #e92121;">Ejemplo interactivo de suma en base <img src="https://latex.codecogs.com/png.latex?10"></span></h4>
+<p>Introduce dos números naturales y avanza paso a paso. En el panel derecho observarás cómo la suma <img src="https://latex.codecogs.com/png.latex?S"> de cada columna se descompone mediante el <strong>algoritmo de la división</strong>:</p>
 <p><img src="https://latex.codecogs.com/png.latex?S%20=%2010%20%5Ccdot%20q%20+%20r%20%5Cquad%20(0%20%5Cle%20r%20%3C%2010)"></p>
 <p>donde el <strong>residuo (<img src="https://latex.codecogs.com/png.latex?r">)</strong> es la cifra que queda en la posición actual y el <strong>cociente (<img src="https://latex.codecogs.com/png.latex?q">)</strong> es el valor que se lleva a la posición siguiente.</p>
 <div id="add-div-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 960px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
@@ -3029,6 +3032,387 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
 <p>Usando el algoritmo de la división tenemos que <img src="https://latex.codecogs.com/png.latex?a_%7B0%7D%20%5Ccdot%20c=c_%7B0%7D%20%5Ccdot%2010%20+%20r_%7B0%7D"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7B0%7D%20%5Cleq%209">, pero como <img src="https://latex.codecogs.com/png.latex?a_%7B0%7D%20%5Ccdot%20c%20%5Cleq%209%5E%7B2%7D%20%3C%209%20%5Ccdot%2010"> entonces <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20c_%7B0%7D%20%3C%209">. Lo anterior nos permite escribir <img src="https://latex.codecogs.com/png.latex?n%20%5Ccdot%20c=%20(a_%7Bk%7D%20%5Ccdot%20c)%20%5Ccdot%2010%5E%7Bk%7D+(a_%7Bk-1%7D%20%5Ccdot%20c)%20%5Ccdot%2010%5E%7Bk-1%7D+%20%5Ccdots%20+(a_%7B1%7D%20%5Ccdot%20c%20+%20c_%7B0%7D)%20%5Ccdot%2010%5E%7B1%7D+r_%7B0%7D%20%5Ccdot%2010%5E%7B0%7D,"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7B0%7D%20%5Cleq%209"> y <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20c_%7B0%7D%20%3C%209">.</p>
 <p>Observemos que dados <img src="https://latex.codecogs.com/png.latex?k,s%20%5Cin%20%5Cmathbb%7BN%7D"> tales que <img src="https://latex.codecogs.com/png.latex?k,s%20%5Cleq%209"> y dado <img src="https://latex.codecogs.com/png.latex?l%20%5Cin%20%5Cmathbb%7BN%7D"> con <img src="https://latex.codecogs.com/png.latex?l%20%3C%209">, se tiene que <img src="https://latex.codecogs.com/png.latex?(k%20%5Ccdot%20s)+l%20%3C%209%20%5Ccdot%2010">. Esto ya que <img src="https://latex.codecogs.com/png.latex?k%20%5Ccdot%20s%20%5Cleq%209%5E%7B2%7D">, luego <img src="https://latex.codecogs.com/png.latex?(k%20%5Ccdot%20s)+l%20%3C%209%5E%7B2%7D+9=9(9+1)=9%20%5Ccdot%2010">.</p>
 <p>Lo anterior nos permite repetir lo mismo con el término <img src="https://latex.codecogs.com/png.latex?(a_%7B1%7D%20%5Ccdot%20c)+c_%7B0%7D">, es decir, <img src="https://latex.codecogs.com/png.latex?(a_%7B1%7D%20%5Ccdot%20c)+c_%7B0%7D=c_%7B1%7D%20%5Ccdot%2010+%20r_%7B1%7D"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7B1%7D%20%5Cleq%209"> y <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20c_%7B1%7D%20%3C%209">. Por lo tanto, <img src="https://latex.codecogs.com/png.latex?n%20%5Ccdot%20c=%20(a_%7Bk%7D%20%5Ccdot%20c)%20%5Ccdot%2010%5E%7Bk%7D%20+%20%5Ccdot%20+%20(a_%7B2%7D%20%5Ccdot%20c%20+%20c_%7B1%7D)%20%5Ccdot%2010%5E%7B2%7D+%20r_%7B1%7D%20%5Ccdot%2010%5E%7B1%7D+r_%7B0%7D%20%5Ccdot%2010%5E%7B0%7D."></p>
+<p>Continuando de esta manera obtenemos que <img src="https://latex.codecogs.com/png.latex?n%20%5Ccdot%20c=(a_%7Bk%7D%20%5Ccdot%20c%20+%20c_%7Bk-1%7D)%20%5Ccdot%2010%5E%7Bk%7D+r_%7Bk-1%7D%20%5Ccdot%2010%5E%7Bk-1%7D+%20%5Ccdots%20+%20r_%7B1%7D%20%5Ccdot%2010%5E%7B1%7D+r_%7B0%7D%20%5Ccdot%2010%5E%7B0%7D,"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7Bi%7D%20%5Cleq%209,%20%5Cquad%200%20%5Cleq%20c_%7Bi%7D%20%3C%209,%20%5Cquad%20i=0,1,%20%5Cldots,%20k-1."></p>
+<p>Finalmente, <img src="https://latex.codecogs.com/png.latex?a_%7Bk%7D%20%5Ccdot%20c%20+%20c_%7Bk-1%7D%3C%209%20%5Ccdot%2010">, por lo tanto, del algoritmo de la división se sigue que <img src="https://latex.codecogs.com/png.latex?a_%7Bk%7D%20%5Ccdot%20c%20+%20c_%7Bk-1%7D=c_%7Bk%7D%20%5Ccdot%2010%20+%20r_%7Bk%7D"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7Bk%7D%20%5Cleq%209"> y <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20c_%7Bk%7D%20%3C%209">. Por lo tanto, <img src="https://latex.codecogs.com/png.latex?n%20%5Ccdot%20c=c_%7Bk%7D%20%5Ccdot%2010%5E%7Bk+1%7D+r_%7Bk%7D%20%5Ccdot%2010%5E%7Bk%7D+r_%7Bk-1%7D%20%5Ccdot%2010%5E%7Bk-1%7D+%20%5Ccdots%20+%20r_%7B1%7D%20%5Ccdot%2010%5E%7B1%7D+r_%7B0%7D%20%5Ccdot%2010%5E%7B0%7D,"> con <img src="https://latex.codecogs.com/png.latex?0%20%5Cleq%20r_%7Bi%7D%20%5Cleq%209"> para todo <img src="https://latex.codecogs.com/png.latex?i=0,1,2,%20%5Cldots,%20k">.</p>
+</section>
+<section id="ejemplo-interactivo-de-multiplicación-por-un-dígito" class="level4">
+<h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-multiplicación-por-un-dígito">Ejemplo interactivo de multiplicación por un dígito</h4>
+<p>Para multiplicar un número natural por un dígito <img src="https://latex.codecogs.com/png.latex?d%20%5Cin%20%5C%7B0,%201,%20%5Cdots,%209%5C%7D">, operamos de derecha a izquierda sobre cada posición <img src="https://latex.codecogs.com/png.latex?10%5Ek">. En cada paso calculamos el valor acumulado <img src="https://latex.codecogs.com/png.latex?P%20=%20(%5Ctext%7Bcifra%7D%20%5Ctimes%20d)%20+%20q_%7B%5Ctext%7Banterior%7D%7D"> y le aplicamos el <strong>algoritmo de la división entre <img src="https://latex.codecogs.com/png.latex?10"></strong>:</p>
+<p><img src="https://latex.codecogs.com/png.latex?P%20=%2010%20%5Ccdot%20q%20+%20r%20%5Cquad%20(0%20%5Cle%20r%20%3C%2010)"></p>
+<p>El <strong>residuo (<img src="https://latex.codecogs.com/png.latex?r">)</strong> determina el coeficiente de <img src="https://latex.codecogs.com/png.latex?10%5Ek"> en la expresión en base diez del producto, mientras que el <strong>cociente (<img src="https://latex.codecogs.com/png.latex?q">)</strong> se agrupa en la posición siguiente (<img src="https://latex.codecogs.com/png.latex?10%5E%7Bk+1%7D">).</p>
+<div id="mult1d-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 960px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+
+  <!-- Panel de entrada -->
+  <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
+    <div style="flex: 2; min-width: 180px;">
+      <label for="m1-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Multiplicando (Número natural)</label>
+      <input id="m1-inp-a" type="text" inputmode="numeric" value="30258" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <div style="flex: 1; min-width: 130px;">
+      <label for="m1-inp-d" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Multiplicador (1 dígito: 0–9)</label>
+      <input id="m1-inp-d" type="text" inputmode="numeric" maxlength="1" value="7" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <button id="m1-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
+  </div>
+
+  <div id="m1-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
+
+  <!-- Controles de reproducción -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+    <span id="m1-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
+
+    <div style="display: flex; gap: 8px;">
+      <button id="m1-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
+      <button id="m1-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
+      <button id="m1-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
+      <button id="m1-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- Explicación dinámica -->
+  <div id="m1-desc" style="min-height: 56px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 18px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+
+  <!-- Leyenda de colores -->
+  <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font-size: 0.85rem; color: #475569;">
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#dc2626; margin-right:5px;"></span><strong>Cociente (q):</strong> unidades de orden superior que se llevan</span>
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#059669; margin-right:5px;"></span><strong>Residuo (r):</strong> dígito de la expresión en base 10</span>
+  </div>
+
+  <!-- Tableros principales -->
+  <div style="display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(360px, 1.35fr); gap: 20px; align-items: start;">
+    
+    <!-- Panel Izquierdo: Multiplicación vertical -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">1. Algoritmo en columna</div>
+      <div id="m1-board-grid" style="display: flex; justify-content: flex-end; min-width: max-content;"></div>
+    </div>
+
+    <!-- Panel Derecho: Algoritmo de la división -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">2. Algoritmo de la división (P = 10·q + r)</div>
+      <div id="m1-board-log" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+  </div>
+
+  <!-- Banda inferior: Construcción en vivo de la expresión polinómica en base 10 -->
+  <div style="margin-top: 20px; padding: 16px 20px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;">
+    <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #1e40af; margin-bottom: 8px;">3. Construcción de la expresión en base 10 del producto</div>
+    <div id="m1-base10-box" style="font-family: 'Courier New', Consolas, monospace; font-size: 1.05rem; color: #0f172a; line-height: 1.7; overflow-x: auto;"></div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  let strA = "30258";
+  let digitD = 7;
+  let colsData = [];
+  let currentStep = 0; // 0 = planteamiento, 1..N = cada posición, N+1 = resumen final
+  let timer = null;
+
+  const inpA = document.getElementById("m1-inp-a");
+  const inpD = document.getElementById("m1-inp-d");
+  const errBox = document.getElementById("m1-error");
+  const badge = document.getElementById("m1-badge");
+  const desc = document.getElementById("m1-desc");
+  const boardGrid = document.getElementById("m1-board-grid");
+  const boardLog = document.getElementById("m1-board-log");
+  const base10Box = document.getElementById("m1-base10-box");
+  const btnPrev = document.getElementById("m1-btn-prev");
+  const btnNext = document.getElementById("m1-btn-next");
+  const btnPlay = document.getElementById("m1-btn-play");
+  const btnReset = document.getElementById("m1-btn-reset");
+  const btnCalc = document.getElementById("m1-btn-calc");
+
+  const posShort = ["10⁰", "10¹", "10²", "10³", "10⁴", "10⁵", "10⁶", "10⁷", "10⁸"];
+  const posNames = [
+    "las unidades (10⁰)",
+    "las decenas (10¹)",
+    "las centenas (10²)",
+    "las unidades de mil (10³)",
+    "las decenas de mil (10⁴)",
+    "las centenas de mil (10⁵)",
+    "las unidades de millón (10⁶)"
+  ];
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btnPlay.textContent = "▶ Reproducir";
+    }
+  }
+
+  function sanitizeNatural(val) {
+    const clean = val.trim();
+    if (!/^\d+$/.test(clean)) return null;
+    return clean.replace(/^0+(?=\d)/, "");
+  }
+
+  function computeSteps() {
+    colsData = [];
+    let carry = 0;
+    const len = strA.length;
+
+    for (let m = 0; m < len; m++) {
+      const a_m = Number(strA[len - 1 - m]);
+      const carryIn = carry;
+      const rawProd = a_m * digitD;
+      const totalP = rawProd + carryIn;
+      const r = totalP % 10;
+      const q = Math.floor(totalP / 10);
+
+      colsData.push({
+        pos: m,
+        hasA: true,
+        a_m,
+        carryIn,
+        rawProd,
+        totalP,
+        r,
+        q,
+        isExtraCarry: false
+      });
+
+      carry = q;
+    }
+
+    if (carry > 0) {
+      colsData.push({
+        pos: len,
+        hasA: false,
+        a_m: 0,
+        carryIn: carry,
+        rawProd: 0,
+        totalP: carry,
+        r: carry % 10,
+        q: Math.floor(carry / 10),
+        isExtraCarry: true
+      });
+    }
+  }
+
+  function totalSteps() {
+    return colsData.length + 2;
+  }
+
+  function getPosTag(m) {
+    return m < posShort.length ? posShort[m] : `10<sup>${m}</sup>`;
+  }
+
+  function getPosText(m) {
+    return m < posNames.length ? posNames[m] : `la posición 10<sup>${m}</sup>`;
+  }
+
+  function loadInputs() {
+    stopAuto();
+    const cleanA = sanitizeNatural(inpA.value);
+    const cleanD = inpD.value.trim();
+
+    if (cleanA === null || !/^\d$/.test(cleanD)) {
+      errBox.style.display = "block";
+      errBox.textContent = "Introduce un número natural válido en el primer campo y un único dígito (del 0 al 9) en el segundo.";
+      return;
+    }
+
+    errBox.style.display = "none";
+    strA = cleanA;
+    digitD = Number(cleanD);
+    inpA.value = strA;
+    inpD.value = String(digitD);
+    computeSteps();
+    currentStep = 0;
+    render();
+  }
+
+  function render() {
+    const maxStep = totalSteps() - 1;
+    const isInit = currentStep === 0;
+    const isFinal = currentStep === maxStep;
+    const activeIdx = (!isInit && !isFinal) ? (currentStep - 1) : -1;
+    const numCols = colsData.length;
+
+    badge.textContent = `Paso ${currentStep + 1} de${totalSteps()}`;
+
+    // 1. Construir tablero vertical izquierdo
+    let gridHtml = `
+      <div style="display: flex; flex-direction: column; align-items: center; margin-right: 6px; font-family: 'Courier New', Consolas, monospace; font-size: 1.4rem;">
+        <div style="height: 1.4rem;"></div>
+        <div style="height: 1.7rem;"></div>
+        <div style="height: 2.1rem;"></div>
+        <div style="height: 2.1rem; display: flex; align-items: center; color: #7c3aed; font-weight: bold;">×</div>
+        <div style="border-top: 2px solid transparent; height: 2.3rem;"></div>
+      </div>
+    `;
+
+    for (let m = numCols - 1; m >= 0; m--) {
+      const c = colsData[m];
+      const isCurrent = m === activeIdx;
+      const isComputed = isFinal || m < activeIdx || isCurrent;
+      const carryVisible = m > 0 && colsData[m - 1].q > 0 && (isFinal || (m - 1) <= activeIdx);
+      const carryJustCreated = m > 0 && colsData[m - 1].q > 0 && (m - 1) === activeIdx;
+
+      const colBg = isCurrent ? "#dbeafe" : "transparent";
+      const colBorder = isCurrent ? "1px solid #93c5fd" : "1px solid transparent";
+
+      const dispA = c.hasA ? c.a_m : "";
+      const dispD = m === 0 ? `<span style="color:#7c3aed; font-weight:bold;">${digitD}</span>` : "";
+
+      const carryBadge = carryVisible
+        ? `<span style="color: #dc2626; font-weight: bold; font-size: 0.98rem; ${carryJustCreated ? 'background:#fee2e2; padding:1px 5px; border-radius:999px;' : ''}">+${c.carryIn}</span>`
+        : "";
+
+      const resColor = isFinal ? "#1d4ed8" : (isCurrent ? "#059669" : "#0f172a");
+      const resDigit = isComputed
+        ? `<span style="color: ${resColor}; font-weight: bold;">${c.r}</span>`
+        : "";
+
+      gridHtml += `
+        <div style="display: flex; flex-direction: column; align-items: center; width: 2.5rem; background: ${colBg}; border:${colBorder}; border-radius: 6px; font-family: 'Courier New', Consolas, monospace; font-size: 1.4rem; transition: background 0.25s;">
+          <div style="height: 1.4rem; font-size: 0.72rem; font-family: system-ui, sans-serif; color: #64748b; font-weight: 600; display: flex; align-items: center;">${getPosTag(m)}</div>
+          <div style="height: 1.7rem; display: flex; align-items: center; justify-content: center;">${carryBadge}</div>
+          <div style="height: 2.1rem; display: flex; align-items: center; justify-content: center; color: #0f172a; font-weight: 600;">${dispA}</div>
+          <div style="height: 2.1rem; display: flex; align-items: center; justify-content: center;">${dispD}</div>
+          <div style="width: 100%; border-top: 2px solid #0f172a; height: 2.3rem; display: flex; align-items: center; justify-content: center;">${resDigit}</div>
+        </div>
+      `;
+    }
+    boardGrid.innerHTML = gridHtml;
+
+    // 2. Construir registro derecho con el Algoritmo de la División
+    let logHtml = "";
+    const shownCount = isInit ? 0 : (isFinal ? numCols : activeIdx + 1);
+
+    if (isInit) {
+      // Mostrar expansión inicial del multiplicando
+      const termsA = [];
+      for (let i = 0; i < strA.length; i++) {
+        const p = strA.length - 1 - i;
+        termsA.push(`${strA[i]}·10<sup>${p}</sup>`);
+      }
+      logHtml = `
+        <div style="padding: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; color: #334155; line-height: 1.6;">
+          <div><strong>Expresión inicial en base 10:</strong></div>
+          <div style="font-family: monospace; margin-top: 6px;">${strA} =${termsA.join(" + ")}</div>
+          <div style="margin-top: 8px; color: #64748b;">Al multiplicar cada término por <b style="color:#7c3aed;">${digitD}</b> pueden aparecer coeficientes mayores o iguales a 10. Usaremos <code>P = 10·q + r</code> para normalizarlos en base 10.</div>
+        </div>
+      `;
+    } else {
+      for (let m = 0; m < shownCount; m++) {
+        const c = colsData[m];
+        const isRowActive = m === activeIdx;
+
+        let calcLeft = "";
+        if (c.isExtraCarry) {
+          calcLeft = `0 × <span style="color:#7c3aed; font-weight:bold;">${digitD}</span> + <span style="color:#dc2626; font-weight:bold;">${c.carryIn}</span> = <b>${c.totalP}</b>`; } else if (c.carryIn > 0) { calcLeft = `${c.a_m} × <span style="color:#7c3aed; font-weight:bold;">${digitD}</span> + <span style="color:#dc2626; font-weight:bold;">${c.carryIn}</span> = ${c.rawProd} +${c.carryIn} = <b>${c.totalP}</b>`; } else { calcLeft = `${c.a_m} × <span style="color:#7c3aed; font-weight:bold;">${digitD}</span> = <b>${c.totalP}</b>`; }  const divRight = `<b>${c.totalP}</b> = 10 · <span style="background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px; font-weight:bold;">${c.q}</span> + <span style="background:#d1fae5; color:#047857; padding:1px 6px; border-radius:4px; font-weight:bold;">${c.r}</span>`;
+
+        // Explicación algebraica en potencias de 10
+        const powerNote = `${c.totalP}·10<sup>${m}</sup> = <b style="color:#dc2626;">${c.q}</b>·10<sup>${m + 1}</sup> + <b style="color:#059669;">${c.r}</b>·10<sup>${m}</sup>`;
+
+        logHtml += `
+          <div style="padding: 10px 12px; border-radius: 8px; background: ${isRowActive ? '#eff6ff' : '#ffffff'}; border: 1px solid ${isRowActive ? '#93c5fd' : '#e2e8f0'};">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-family: 'Courier New', Consolas, monospace; font-size: 0.96rem;">
+              <span><strong style="color:#334155;">[${getPosTag(m)}]</strong> P =${calcLeft}</span>
+              <span>→ ${divRight}</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 0.84rem; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+              <span>• Residuo <b style="color:#059669;">r = ${c.r}</b> (cifra de 10<sup>${m}</sup>) | Llevada <b style="color:#dc2626;">q = ${c.q}</b></span>
+              <span style="font-family: monospace; color: #334155;">(${powerNote})</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+    boardLog.innerHTML = logHtml;
+
+    // 3. Construir banda inferior: expresión en base 10 acumulada
+    if (isInit) {
+      base10Box.innerHTML = `<span style="color:#64748b;">Avanza con <b>Siguiente →</b> para ir descubriendo los dígitos (residuos) de la representación en base 10.</span>`;
+    } else {
+      const polyTerms = [];
+      for (let m = shownCount - 1; m >= 0; m--) {
+        const c = colsData[m];
+        const highlight = m === activeIdx;
+        polyTerms.push(
+          `<span style="${highlight ? 'background:#d1fae5; padding:2px 6px; border-radius:4px;' : ''}"><b style="color:#059669;">${c.r}</b>·10<sup>${m}</sup></span>`
+        );
+      }
+
+      const pendingCarry = (!isFinal && colsData[shownCount - 1].q > 0)
+        ? `<span style="background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:bold;">+ ${colsData[shownCount - 1].q}·10<sup>${shownCount}</sup> (pendiente)</span> `
+        : "";
+
+      if (isFinal) {
+        const exactProd = (BigInt(strA) * BigInt(digitD)).toString();
+        base10Box.innerHTML = `
+          <div>${strA} × ${digitD} =${polyTerms.join(" + ")}</div>
+          <div style="margin-top: 6px; font-weight: bold; color: #1d4ed8; font-size: 1.15rem;">
+            Expresión decimal final: ${exactProd}
+          </div>
+        `;
+      } else {
+        base10Box.innerHTML = `Términos hallados hasta ahora: ${pendingCarry}${polyTerms.join(" + ")}`;
+      }
+    }
+
+    // 4. Descripción superior del paso
+    if (isInit) {
+      desc.innerHTML = `<strong>Planteamiento:</strong> Vamos a calcular <b>${strA} ×${digitD}</b> encontrando su expresión en base 10 cifra por cifra mediante divisiones sucesivas entre <b>10</b>.`;
+    } else if (isFinal) {
+      const exactProd = (BigInt(strA) * BigInt(digitD)).toString();
+      desc.innerHTML = `<strong>Expresión en base 10 completada:</strong> Todos los coeficientes pertenecen a <code>{0, 1, ..., 9}</code>. El producto es <b style="color:#1d4ed8;">${exactProd}</b>.`; } else { const c = colsData[activeIdx]; if (c.isExtraCarry) { desc.innerHTML = `En ${getPosText(c.pos)} ya no quedan cifras en el multiplicando. Tomamos la llevada <b style="color:#dc2626;">${c.carryIn}</b>: como <b>${c.totalP} = 10·${c.q} + <span style="color:#059669;">${c.r}</span></b>, escribimos el residuo <b style="color:#059669;">${c.r}</b>.`;
+      } else {
+        const sumCarryTxt = c.carryIn > 0 ? ` y sumamos la llevada <b style="color:#dc2626;">+${c.carryIn}</b> para obtener <b>${c.totalP}</b>` : ` obteniendo <b>${c.totalP}</b>`; desc.innerHTML = `En ${getPosText(c.pos)}, multiplicamos <b>${c.a_m} ×${digitD} = ${c.rawProd}</b>${sumCarryTxt}. Por el algoritmo de la división, <b>${c.totalP} = 10·<span style="color:#dc2626;">${c.q}</span> + <span style="color:#059669;">${c.r}</span></b>: fijamos <b style="color:#059669;">${c.r}</b> en 10<sup>${c.pos}</sup> y llevamos <b style="color:#dc2626;">${c.q}</b> a 10<sup>${c.pos + 1}</sup>.`;
+      }
+    }
+
+    btnPrev.disabled = currentStep === 0;
+    btnNext.disabled = currentStep === maxStep;
+  }
+
+  btnCalc.addEventListener("click", loadInputs);
+  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+  inpD.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+
+  btnNext.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep < totalSteps() - 1) { currentStep++; render(); }
+  });
+
+  btnPrev.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep > 0) { currentStep--; render(); }
+  });
+
+  btnReset.addEventListener("click", () => {
+    stopAuto();
+    currentStep = 0;
+    render();
+  });
+
+  btnPlay.addEventListener("click", () => {
+    if (timer) {
+      stopAuto();
+      return;
+    }
+    if (currentStep === totalSteps() - 1) currentStep = 0;
+    render();
+    btnPlay.textContent = "⏸ Pausar";
+    timer = setInterval(() => {
+      if (currentStep < totalSteps() - 1) {
+        currentStep++;
+        render();
+      } else {
+        stopAuto();
+      }
+    }, 2600);
+  });
+
+  computeSteps();
+  render();
+})();
+</script>
 <p>Introduce dos números naturales cualesquiera y usa los botones para observar cómo aparece cada cifra del multiplicador de derecha a izquierda, generando su respectivo producto parcial hasta completar la suma total.</p>
 <div id="mult-interactive" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 880px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
 
