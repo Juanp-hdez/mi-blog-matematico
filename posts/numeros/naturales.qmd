@@ -2940,13 +2940,6 @@ Observemos que dados $k,s \in \mathbb{N}$ tales que $k,s \leq 9$ y dado $l \in \
 
 Lo anterior nos permite repetir lo mismo con el término $(a_{1} \cdot c)+c_{0}$, es decir, $$(a_{1} \cdot c)+c_{0}=c_{1} \cdot 10+ r_{1}$$ con $0 \leq r_{1} \leq 9$ y $0 \leq c_{1} < 9$. Por lo tanto, $$n \cdot c= (a_{k} \cdot c) \cdot 10^{k} + \cdot + (a_{2} \cdot c + c_{1}) \cdot 10^{2}+ r_{1} \cdot 10^{1}+r_{0} \cdot 10^{0}.$$
 
----
-title: "Multiplicación Paso a Paso Interactiva"
-format:
-  html:
-    page-layout: article
-    embed-resources: true
----
 
 Introduce dos números naturales cualesquiera y usa los botones para observar cómo aparece cada cifra del multiplicador de derecha a izquierda, generando su respectivo producto parcial hasta completar la suma total.
 
