@@ -2922,59 +2922,70 @@ $$\begin{array}{lllllll}
 0 & 9 & 5 & 0 & 5 & 1 &
 \end{array}$$ es decir, $92873+2178=95051.$
 
-Introduce dos números naturales y avanza paso a paso para observar cómo se alinean las posiciones, cómo se suman las columnas de derecha a izquierda y cómo se trasladan las **llevadas (acarreos)** a la columna siguiente.
+
+Introduce dos números naturales y avanza paso a paso. En el panel derecho observarás cómo la suma $S$ de cada columna se descompone mediante el **algoritmo de la división entre $10$**:
+
+$$S = 10 \cdot q + r \quad (0 \le r < 10)$$
+
+donde el **residuo ($r$)** es la cifra que queda en la posición actual y el **cociente ($q$)** es el valor que se lleva a la posición siguiente.
 
 ```{=html}
-<div id="add-interactive" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 880px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+<div id="add-div-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 960px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
 
   <!-- Panel de entrada -->
   <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
     <div style="flex: 1; min-width: 160px;">
-      <label for="add-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer sumando</label>
-      <input id="add-inp-a" type="text" inputmode="numeric" value="38765" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+      <label for="div-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer sumando</label>
+      <input id="div-inp-a" type="text" inputmode="numeric" value="38765" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
     </div>
     <div style="flex: 1; min-width: 160px;">
-      <label for="add-inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo sumando</label>
-      <input id="add-inp-b" type="text" inputmode="numeric" value="9458" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+      <label for="div-inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo sumando</label>
+      <input id="div-inp-b" type="text" inputmode="numeric" value="9458" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
     </div>
-    <button id="add-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
+    <button id="div-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
   </div>
 
-  <div id="add-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
+  <div id="div-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
 
   <!-- Controles de reproducción -->
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
     <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <span id="add-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
+      <span id="div-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
       <label style="font-size: 0.9rem; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;">
-        <input type="checkbox" id="add-chk-zeros"> Completar con ceros a la izquierda
+        <input type="checkbox" id="div-chk-zeros"> Completar con ceros a la izquierda
       </label>
     </div>
 
     <div style="display: flex; gap: 8px;">
-      <button id="add-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
-      <button id="add-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
-      <button id="add-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
-      <button id="add-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+      <button id="div-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
+      <button id="div-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
+      <button id="div-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
+      <button id="div-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
     </div>
   </div>
 
   <!-- Explicación dinámica -->
-  <div id="add-desc" style="min-height: 54px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+  <div id="div-desc" style="min-height: 54px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+
+  <!-- Leyenda de colores -->
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; font-size: 0.85rem; color: #475569;">
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#dc2626; margin-right:5px;"></span><strong>Cociente (q):</strong> valor que se lleva</span>
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#059669; margin-right:5px;"></span><strong>Residuo (r):</strong> cifra que se escribe</span>
+  </div>
 
   <!-- Tableros -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start;">
+  <div style="display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(340px, 1.3fr); gap: 20px; align-items: start;">
     
     <!-- Panel Izquierdo: Suma vertical con fila de llevadas -->
     <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
-      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">Suma en columna</div>
-      <div id="add-board-grid" style="display: flex; justify-content: flex-end; min-width: max-content;"></div>
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">1. Suma en columna</div>
+      <div id="div-board-grid" style="display: flex; justify-content: flex-end; min-width: max-content;"></div>
     </div>
 
-    <!-- Panel Derecho: Registro de operaciones por posición -->
+    <!-- Panel Derecho: Descomposición con el algoritmo de la división -->
     <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
-      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">Desglose por columna</div>
-      <div id="add-board-log" style="font-family: 'Courier New', Consolas, monospace; font-size: 0.98rem; line-height: 1.8;"></div>
+      <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 14px;">2. Algoritmo de la división (S = 10·q + r)</div>
+      <div id="div-board-log" style="display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
   </div>
@@ -2985,22 +2996,22 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
   let strA = "38765";
   let strB = "9458";
   let colsData = [];
-  let currentStep = 0; // 0 = alineación inicial, 1..N = columnas de derecha a izquierda, N+1 = resultado final
+  let currentStep = 0;
   let timer = null;
 
-  const inpA = document.getElementById("add-inp-a");
-  const inpB = document.getElementById("add-inp-b");
-  const errBox = document.getElementById("add-error");
-  const chkZeros = document.getElementById("add-chk-zeros");
-  const badge = document.getElementById("add-badge");
-  const desc = document.getElementById("add-desc");
-  const boardGrid = document.getElementById("add-board-grid");
-  const boardLog = document.getElementById("add-board-log");
-  const btnPrev = document.getElementById("add-btn-prev");
-  const btnNext = document.getElementById("add-btn-next");
-  const btnPlay = document.getElementById("add-btn-play");
-  const btnReset = document.getElementById("add-btn-reset");
-  const btnCalc = document.getElementById("add-btn-calc");
+  const inpA = document.getElementById("div-inp-a");
+  const inpB = document.getElementById("div-inp-b");
+  const errBox = document.getElementById("div-error");
+  const chkZeros = document.getElementById("div-chk-zeros");
+  const badge = document.getElementById("div-badge");
+  const desc = document.getElementById("div-desc");
+  const boardGrid = document.getElementById("div-board-grid");
+  const boardLog = document.getElementById("div-board-log");
+  const btnPrev = document.getElementById("div-btn-prev");
+  const btnNext = document.getElementById("div-btn-next");
+  const btnPlay = document.getElementById("div-btn-play");
+  const btnReset = document.getElementById("div-btn-reset");
+  const btnCalc = document.getElementById("div-btn-calc");
 
   const posShort = ["U", "D", "C", "UM", "DM", "CM", "UMi", "DMi", "CMi"];
   const posFull = [
@@ -3039,8 +3050,8 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
       const dB = hasB ? Number(strB[strB.length - 1 - m]) : 0;
       const carryIn = carry;
       const sum = carryIn + dA + dB;
-      const digitOut = sum % 10;
-      const carryOut = Math.floor(sum / 10);
+      const digitOut = sum % 10;       // residuo r
+      const carryOut = Math.floor(sum / 10); // cociente q
 
       colsData.push({
         pos: m,
@@ -3067,15 +3078,14 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
         dB: 0,
         carryIn: carry,
         sum: carry,
-        digitOut: carry,
-        carryOut: 0,
+        digitOut: carry % 10,
+        carryOut: Math.floor(carry / 10),
         isExtraCarry: true
       });
     }
   }
 
   function totalSteps() {
-    // Paso 0 (alineación) + cada columna en colsData + paso final de resumen
     return colsData.length + 2;
   }
 
@@ -3115,7 +3125,7 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
 
     badge.textContent = `Paso ${currentStep + 1} de${totalSteps()}`;
 
-    const numCols = colsData.length; // de derecha (0) a izquierda (numCols - 1)
+    const numCols = colsData.length;
 
     // Columna del signo '+'
     let colsHtml = `
@@ -3128,12 +3138,10 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
       </div>
     `;
 
-    // Renderizar columnas de izquierda (numCols - 1) a derecha (0)
     for (let m = numCols - 1; m >= 0; m--) {
       const c = colsData[m];
       const isCurrent = m === activeColIdx;
       const isComputed = isFinal || m < activeColIdx || isCurrent;
-      // La llevada que llega a la columna m fue generada por la columna m - 1
       const carryVisible = m > 0 && colsData[m - 1].carryOut > 0 && (isFinal || (m - 1) <= activeColIdx);
       const carryJustCreated = m > 0 && colsData[m - 1].carryOut > 0 && (m - 1) === activeColIdx;
 
@@ -3152,8 +3160,9 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
         ? `<span style="color: #dc2626; font-weight: bold; font-size: 1rem; ${carryJustCreated ? 'background:#fee2e2; padding:1px 5px; border-radius:999px;' : ''}">+${c.carryIn}</span>`
         : "";
 
+      const resColor = isFinal ? "#1d4ed8" : (isCurrent ? "#059669" : "#0f172a");
       const resText = isComputed
-        ? `<span style="color: ${isFinal ? '#1d4ed8' : (isCurrent ? '#1e40af' : '#0f172a')}; font-weight: bold;">${c.digitOut}</span>`
+        ? `<span style="color: ${resColor}; font-weight: bold;">${c.digitOut}</span>`
         : "";
 
       colsHtml += `
@@ -3169,53 +3178,60 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
 
     boardGrid.innerHTML = colsHtml;
 
-    // Construir registro lateral
+    // Construir registro lateral con el Algoritmo de la División
     let logHtml = "";
     const shownCount = isInit ? 0 : (isFinal ? numCols : activeColIdx + 1);
 
     if (isInit) {
-      logHtml = `<div style="color:#64748b; font-family: system-ui, sans-serif;">Haz clic en <b>Siguiente →</b> o <b>▶ Reproducir</b> para comenzar por la columna de las unidades.</div>`;
+      logHtml = `<div style="color:#64748b; font-size: 0.95rem;">Haz clic en <b>Siguiente →</b> o <b>▶ Reproducir</b> para descomponer la suma de cada columna mediante <code>S = 10·q + r</code>.</div>`;
     } else {
       for (let m = 0; m < shownCount; m++) {
         const c = colsData[m];
         const isRowActive = m === activeColIdx;
-        let expr = "";
-        if (c.isExtraCarry) {
-          expr = `Bajamos la llevada <b>${c.carryIn}</b> → <b>${c.digitOut}</b>`;
-        } else {
-          const parts = [];
-          if (c.carryIn > 0) parts.push(`<span style="color:#dc2626; font-weight:bold;">${c.carryIn}</span>`); parts.push(`${c.dA}`);
-          parts.push(`${c.dB}`); expr = `${parts.join(" + ")} = <b>${c.sum}</b> → escribimos <b>${c.digitOut}</b>` +
-                 (c.carryOut > 0 ? `, llevamos <b style="color:#dc2626;">${c.carryOut}</b>` : "");
-        }
+
+        // Expresión de la suma de entrada en la columna
+        let sumParts = [];
+        if (c.carryIn > 0) {
+          sumParts.push(`<span style="color:#dc2626; font-weight:bold;" title="Llevada recibida">${c.carryIn}</span>`); } if (!c.isExtraCarry) { sumParts.push(`${c.dA}`);
+          sumParts.push(`${c.dB}`); } else { sumParts.push(`0`, `0`); }  const sumExpr = `${sumParts.join(" + ")} = <b>${c.sum}</b>`; const divExpr = `<b>${c.sum}</b> = 10 · <span style="background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px; font-weight:bold;">${c.carryOut}</span> + <span style="background:#d1fae5; color:#047857; padding:1px 6px; border-radius:4px; font-weight:bold;">${c.digitOut}</span>`;
+
         logHtml += `
-          <div style="padding: 4px 8px; border-radius: 4px; background: ${isRowActive ? '#dbeafe' : 'transparent'};">
-            <span style="color:#475569; font-weight:bold;">[${getPosHeader(m)}]</span>${expr}
+          <div style="padding: 10px 12px; border-radius: 8px; background: ${isRowActive ? '#eff6ff' : '#ffffff'}; border: 1px solid ${isRowActive ? '#93c5fd' : '#e2e8f0'}; transition: all 0.2s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-family: 'Courier New', Consolas, monospace; font-size: 1rem;">
+              <span><strong style="color:#334155;">[${getPosHeader(m)}]</strong> Suma:${sumExpr}</span>
+              <span>→ ${divExpr}</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 0.84rem; color: #475569; display: flex; gap: 14px; flex-wrap: wrap;">
+              <span>• <strong>Residuo:</strong> <b style="color:#059669;">r = ${c.digitOut}</b> (queda en${getPosHeader(m)})</span>
+              <span>• <strong>Valor que se lleva:</strong> <b style="color:#dc2626;">q = ${c.carryOut}</b>${c.carryOut > 0 ? `(pasa a ${getPosHeader(m + 1)})` : `(no se lleva)`}</span>
+            </div>
           </div>
         `;
       }
+
       if (isFinal) {
         const totalBig = (BigInt(strA) + BigInt(strB)).toString();
         logHtml += `
-          <hr style="border:0; border-top:1px solid #cbd5e1; margin:10px 0;">
-          <div style="font-weight:bold; color:#1d4ed8; font-size:1.08rem;">
-            Total: ${strA} + ${strB} =${totalBig}
+          <div style="margin-top: 4px; padding: 10px 14px; background: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe; font-family: 'Courier New', Consolas, monospace; font-weight: bold; color: #1d4ed8; font-size: 1.05rem;">
+            Resultado total: ${strA} + ${strB} =${totalBig}
           </div>
         `;
       }
     }
+
     boardLog.innerHTML = logHtml;
 
     // Texto explicativo superior
     if (isInit) {
-      desc.innerHTML = `<strong>Alineación posicional:</strong> Ubicamos <b>${strA}</b> y <b>${strB}</b> alineados por la derecha (unidades bajo unidades, decenas bajo decenas).`;
+      desc.innerHTML = `<strong>Alineación posicional:</strong> Ubicamos <b>${strA}</b> y <b>${strB}</b> por valor posicional. En cada columna aplicaremos el algoritmo de la división entre <b>10</b>.`;
     } else if (isFinal) {
       const totalBig = (BigInt(strA) + BigInt(strB)).toString();
-      desc.innerHTML = `<strong>Suma completada:</strong> Todas las columnas han sido sumadas. El resultado final es <b style="color:#1d4ed8;">${totalBig}</b>.`; } else { const c = colsData[activeColIdx]; if (c.isExtraCarry) { desc.innerHTML = `En${getPosName(c.pos)} ya no quedan cifras en los sumandos, así que bajamos directamente el <strong style="color:#dc2626;">${c.carryIn}</strong> que llevábamos.`;
-      } else {
-        const carryPhrase = c.carryIn > 0 ? `<strong style="color:#dc2626;">${c.carryIn}</strong> (que llevábamos) + ` : ""; const nextCarryPhrase = c.carryOut > 0 ? ` Escribimos <b>${c.digitOut}</b> abajo y llevamos <strong style="color:#dc2626;">+${c.carryOut}</strong> a${getPosName(c.pos + 1)}.` : ` Escribimos <b>${c.digitOut}</b> abajo (no llevamos nada).`;
-        desc.innerHTML = `Sumamos${getPosName(c.pos)}:${carryPhrase}<b>${c.dA} +${c.dB} = ${c.sum}</b>.${nextCarryPhrase}`;
-      }
+      desc.innerHTML = `<strong>Proceso finalizado:</strong> Cada columna dejó su <b style="color:#059669;">residuo</b> y transfirió su <b style="color:#dc2626;">cociente</b> a la izquierda. La suma total es <b style="color:#1d4ed8;">${totalBig}</b>.`;
+    } else {
+      const c = colsData[activeColIdx];
+      const carryInText = c.carryIn > 0 ? `<b style="color:#dc2626;">${c.carryIn}</b> + ` : "";
+      const baseAdd = c.isExtraCarry ? `${carryInText}0 + 0 = <b>${c.sum}</b>` : `${carryInText}${c.dA} + ${c.dB} = <b>${c.sum}</b>`;
+      desc.innerHTML = `En${getPosName(c.pos)}, sumamos${baseAdd}. Al dividir entre 10: <b>${c.sum} = 10 · <span style="color:#dc2626;">${c.carryOut}</span> + <span style="color:#059669;">${c.digitOut}</span></b>. Escribimos el residuo <b style="color:#059669;">${c.digitOut}</b> y llevamos el cociente <b style="color:#dc2626;">${c.carryOut}</b>.`;
     }
 
     btnPrev.disabled = currentStep === 0;
@@ -3258,7 +3274,7 @@ Introduce dos números naturales y avanza paso a paso para observar cómo se ali
       } else {
         stopAuto();
       }
-    }, 2200);
+    }, 2500);
   });
 
   computeColumns();
