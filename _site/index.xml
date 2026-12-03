@@ -2325,7 +2325,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 <h4 class="anchored" data-anchor-id="representación-gráfica-de-los-números-naturales"><span style="color: #e92121;">Representación gráfica de los números naturales</span></h4>
 <p>Observe que <img src="https://latex.codecogs.com/png.latex?0%20%3C%20n"> para todo <img src="https://latex.codecogs.com/png.latex?n%20%5Cin%20%5Cmathbb%7BN%7D%20%5Csetminus%20%5C%7B0%5C%7D">, y que si <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> son tales que <img src="https://latex.codecogs.com/png.latex?n%20%3C%20m">, entonces <img src="https://latex.codecogs.com/png.latex?S(n)%20%3C%20S(m)">.</p>
 <p>Vamos a representar los números naturales de izquierda a derecha comenzando con el menor que es el <img src="https://latex.codecogs.com/png.latex?0"> y continuando con sus sucesores, como muestra la siguiente figura:</p>
-<div id="91bba89f" class="cell" data-execution_count="1">
+<div id="d62b0ad2" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2335,7 +2335,7 @@ entonces <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BN%7D%20%5Csu
 </div>
 </div>
 <p>En general, dados <img src="https://latex.codecogs.com/png.latex?n,m%20%5Cin%20%5Cmathbb%7BN%7D"> con <img src="https://latex.codecogs.com/png.latex?n%20%3Cm">, gráficamente los representaremos con <img src="https://latex.codecogs.com/png.latex?m"> a la derecha de <img src="https://latex.codecogs.com/png.latex?n">, como muestra la siguiente figura:</p>
-<div id="adcc8a69" class="cell" data-execution_count="2">
+<div id="b55f8af9" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4579,95 +4579,168 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
 <section id="ejemplo-interactivo-de-orden-lexicográfico" class="level4">
 <h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-orden-lexicográfico">Ejemplo interactivo de orden lexicográfico</h4>
 <p>Introduzca dos números naturales y observe cómo se determina cuál es mayor o menor según la relación de orden en base 10. Use los controles para comparar los dígitos de izquierda a derecha y ver cómo se establece el orden lexicográfico.</p>
-<div id="lex-cmp-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 980px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
-
-  <!-- Entrada de números -->
-  <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 14px;">
-    <div style="flex: 1; min-width: 170px;">
-      <label for="lx-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Primer número natural (A)</label>
-      <input id="lx-inp-a" type="text" inputmode="numeric" value="48729" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+<style>
+  .lx-wrap {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .lx-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+  .lx-field {
+    flex: 1;
+    min-width: 170px;
+  }
+  .lx-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .lx-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font-size: 1.05rem;
+    font-family: monospace;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+  }
+  .lx-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  .lx-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .lx-btn-dark { background: #0f172a; color: #fff; border: none; padding: 9px 18px; }
+  .lx-btn-blue { background: #2563eb; color: #fff; border: none; }
+  .lx-btn-green { background: #10b981; color: #fff; border: none; }
+  .lx-chip {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+  .lx-section {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .lx-sec-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+</style>
+<div class="lx-wrap" id="lx-root">
+  <div class="lx-inputs">
+    <div class="lx-field">
+      <label for="lx-inp-a">Primer número natural (A)</label>
+      <input id="lx-inp-a" type="text" inputmode="numeric" value="48729">
     </div>
-    <div style="flex: 1; min-width: 170px;">
-      <label for="lx-inp-b" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Segundo número natural (B)</label>
-      <input id="lx-inp-b" type="text" inputmode="numeric" value="48599" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    <div class="lx-field">
+      <label for="lx-inp-b">Segundo número natural (B)</label>
+      <input id="lx-inp-b" type="text" inputmode="numeric" value="48599">
     </div>
-    <button id="lx-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Comparar</button>
+    <button id="lx-btn-calc" type="button" class="lx-btn lx-btn-dark">Comparar</button>
   </div>
-
-  <!-- Ejemplos rápidos para ilustrar casos clave -->
-  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; color: #64748b;">
-    <span style="font-weight: 600;">Ejemplos rápidos:</span>
-    <button type="button" class="lx-preset" data-a="48729" data-b="48599" style="padding: 4px 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; cursor: pointer; font-size: 0.82rem;">Misma longitud (48729 vs 48599)</button>
-    <button type="button" class="lx-preset" data-a="987" data-b="1024" style="padding: 4px 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; cursor: pointer; font-size: 0.82rem;">Distinta longitud (987 vs 1024)</button>
-    <button type="button" class="lx-preset" data-a="30540" data-b="30540" style="padding: 4px 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; cursor: pointer; font-size: 0.82rem;">Iguales (30540 vs 30540)</button>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #e2e8f0; font-size:0.84rem; color:#64748b;">
+    <strong>Ejemplos rápidos:</strong>
+    <button type="button" class="lx-chip" data-a="48729" data-b="48599">Misma longitud (48729 vs 48599)</button>
+    <button type="button" class="lx-chip" data-a="987" data-b="1024">Distinta longitud (987 vs 1024)</button>
+    <button type="button" class="lx-chip" data-a="30540" data-b="30540">Iguales (30540 vs 30540)</button>
   </div>
-
-  <div id="lx-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
-
-  <!-- Controles de reproducción -->
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-    <span id="lx-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
-
-    <div style="display: flex; gap: 8px;">
-      <button id="lx-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
-      <button id="lx-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
-      <button id="lx-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
-      <button id="lx-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+  <div id="lx-error" style="display:none; padding:10px 14px; margin-bottom:14px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; font-size:0.9rem;"></div>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+    <span id="lx-badge" style="background:#2563eb; color:#fff; padding:4px 12px; border-radius:999px; font-size:0.85rem; font-weight:600;">Paso 1</span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="lx-btn-reset" type="button" class="lx-btn">↺ Reiniciar</button>
+      <button id="lx-btn-prev" type="button" class="lx-btn">← Anterior</button>
+      <button id="lx-btn-play" type="button" class="lx-btn lx-btn-green">▶ Reproducir</button>
+      <button id="lx-btn-next" type="button" class="lx-btn lx-btn-blue">Siguiente →</button>
     </div>
   </div>
-
-  <!-- Explicación dinámica -->
-  <div id="lx-desc" style="min-height: 58px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 16px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
-
-  <!-- Leyenda visual -->
-  <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.84rem; color: #475569;">
-    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#dbeafe; border:1px solid #3b82f6; margin-right:5px;"></span>Posición en evaluación</span>
-    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#f1f5f9; border:1px solid #94a3b8; margin-right:5px;"></span>Prefijo empatado (a<sub>k</sub> = b<sub>k</sub>)</span>
-    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#d1fae5; border:1px solid #10b981; margin-right:5px;"></span>Primera diferencia decisiva (a<sub>k</sub> ≠ b<sub>k</sub>)</span>
-    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#f8fafc; border:1px dashed #cbd5e1; margin-right:5px;"></span>Posiciones irrelevantes tras desempatar</span>
+  <div id="lx-desc" style="min-height:52px; padding:12px 16px; background:#f1f5f9; border-left:4px solid #2563eb; border-radius:6px; margin-bottom:16px; font-size:1rem; color:#1e293b; line-height:1.5;"></div>
+  <div class="lx-section">
+    <div class="lx-sec-title">1. Expansión en Base 10 (Normalizada al mismo grado máximo)</div>
+    <div id="lx-poly-panel" style="font-family:'Courier New', Consolas, monospace; font-size:1rem; line-height:1.85; min-width:max-content;"></div>
   </div>
-
-  <!-- Sección 1: Expansión polinómica normalizada a la misma longitud -->
-  <div style="background: #f8fafc; padding: 16px 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; overflow-x: auto;">
-    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 10px;">1. Expansión en Base 10 (Normalizada al mismo grado máximo)</div>
-    <div id="lx-poly-panel" style="font-family: 'Courier New', Consolas, monospace; font-size: 1rem; line-height: 1.85; min-width: max-content;"></div>
+  <div class="lx-section">
+    <div class="lx-sec-title">2. Escaneo Lexicográfico de Izquierda a Derecha (De mayor a menor potencia)</div>
+    <div id="lx-tuple-grid" style="display:flex; align-items:center; gap:6px; min-width:max-content;"></div>
   </div>
-
-  <!-- Sección 2: Tablero de tuplas lexicográficas -->
-  <div style="background: #f8fafc; padding: 18px 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; overflow-x: auto;">
-    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 12px;">2. Escaneo Lexicográfico de Izquierda a Derecha (De mayor a menor potencia)</div>
-    <div id="lx-tuple-grid" style="display: flex; align-items: center; gap: 6px; min-width: max-content;"></div>
+  <div class="lx-section" style="margin-bottom:0;">
+    <div class="lx-sec-title">3. Decisiones Paso a Paso y Cota en Base 10</div>
+    <div id="lx-log-panel" style="font-family:'Courier New', Consolas, monospace; font-size:0.96rem; line-height:1.7; display:flex; flex-direction:column; gap:8px;"></div>
   </div>
-
-  <!-- Sección 3: Bitácora recursiva y justificación aritmética -->
-  <div style="background: #f8fafc; padding: 16px 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
-    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 10px;">3. Decisiones Paso a Paso y Cota en Base 10</div>
-    <div id="lx-log-panel" style="font-family: 'Courier New', Consolas, monospace; font-size: 0.98rem; line-height: 1.75; display: flex; flex-direction: column; gap: 8px;"></div>
-  </div>
-
 </div>
-
 <script>
-(function() {
-  let strA = "48729";
-  let strB = "48599";
-  let timeline = [];
-  let currentStep = 0;
-  let timer = null;
+document.addEventListener("DOMContentLoaded", function() {
+  var strA = "48729";
+  var strB = "48599";
+  var timeline = [];
+  var currentStep = 0;
+  var timer = null;
+  var inpA = document.getElementById("lx-inp-a");
+  var inpB = document.getElementById("lx-inp-b");
+  var errBox = document.getElementById("lx-error");
+  var badge = document.getElementById("lx-badge");
+  var desc = document.getElementById("lx-desc");
+  var polyPanel = document.getElementById("lx-poly-panel");
+  var tupleGrid = document.getElementById("lx-tuple-grid");
+  var logPanel = document.getElementById("lx-log-panel");
+  var btnPrev = document.getElementById("lx-btn-prev");
+  var btnNext = document.getElementById("lx-btn-next");
+  var btnPlay = document.getElementById("lx-btn-play");
+  var btnReset = document.getElementById("lx-btn-reset");
+  var btnCalc = document.getElementById("lx-btn-calc");
 
-  const inpA = document.getElementById("lx-inp-a");
-  const inpB = document.getElementById("lx-inp-b");
-  const errBox = document.getElementById("lx-error");
-  const badge = document.getElementById("lx-badge");
-  const desc = document.getElementById("lx-desc");
-  const polyPanel = document.getElementById("lx-poly-panel");
-  const tupleGrid = document.getElementById("lx-tuple-grid");
-  const logPanel = document.getElementById("lx-log-panel");
-  const btnPrev = document.getElementById("lx-btn-prev");
-  const btnNext = document.getElementById("lx-btn-next");
-  const btnPlay = document.getElementById("lx-btn-play");
-  const btnReset = document.getElementById("lx-btn-reset");
-  const btnCalc = document.getElementById("lx-btn-calc");
+  function escRel(rel) {
+    if (rel === "<") return "&lt;";
+    if (rel === ">") return "&gt;";
+    return "=";
+  }
+
+  function pow10Str(exp) {
+    if (exp <= 0) return "1";
+    var z = "";
+    for (var i = 0; i < exp; i++) z += "0";
+    return "1" + z;
+  }
+
+  function ninesStr(count) {
+    if (count <= 0) return "0";
+    var s = "";
+    for (var i = 0; i < count; i++) s += "9";
+    return s;
+  }
 
   function stopAuto() {
     if (timer) {
@@ -4678,96 +4751,84 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
   }
 
   function sanitizeNatural(val) {
-    const clean = val.trim();
+    var clean = val.trim();
     if (!/^\d+$/.test(clean)) return null;
     return clean.replace(/^0+(?=\d)/, "");
   }
 
   function buildTimeline() {
     timeline = [];
-    const maxLen = Math.max(strA.length, strB.length);
-    const padA = strA.padStart(maxLen, "0");
-    const padB = strB.padStart(maxLen, "0");
-
-    // Arreglos indexados por potencia k (0 = unidades, maxLen-1 = potencia máxima)
-    const digitsA = [];
-    const digitsB = [];
-    for (let k = 0; k < maxLen; k++) {
+    var maxLen = Math.max(strA.length, strB.length);
+    var padA = strA.padStart(maxLen, "0");
+    var padB = strB.padStart(maxLen, "0");
+    var digitsA = [];
+    var digitsB = [];
+    for (var k = 0; k < maxLen; k++) {
       digitsA.push(Number(padA[maxLen - 1 - k]));
       digitsB.push(Number(padB[maxLen - 1 - k]));
     }
-
-    // Paso 0: Normalización de longitud y escritura en base 10 / tuplas
     timeline.push({
       type: "normalize",
-      maxLen,
-      digitsA,
-      digitsB,
+      maxLen: maxLen,
+      digitsA: digitsA,
+      digitsB: digitsB,
       decidedAt: -1,
       relation: "="
     });
-
-    // Escaneo lexicográfico desde k = maxLen - 1 bajando hasta 0
-    let decidedAt = -1;
-    let relation = "=";
-
-    for (let k = maxLen - 1; k >= 0; k--) {
-      const a_k = digitsA[k];
-      const b_k = digitsB[k];
-
-      if (a_k === b_k) {
+    var decidedAt = -1;
+    var relation = "=";
+    for (var j = maxLen - 1; j >= 0; j--) {
+      var ak = digitsA[j];
+      var bk = digitsB[j];
+      if (ak === bk) {
         timeline.push({
           type: "compare_pos",
-          k,
-          a_k,
-          b_k,
+          k: j,
+          a_k: ak,
+          b_k: bk,
           outcome: "equal",
-          maxLen,
-          digitsA,
-          digitsB,
+          maxLen: maxLen,
+          digitsA: digitsA,
+          digitsB: digitsB,
           decidedAt: -1,
           relation: "="
         });
       } else {
-        decidedAt = k;
-        relation = a_k < b_k ? "<" : ">";
+        decidedAt = j;
+        relation = ak < bk ? "<" : ">";
         timeline.push({
           type: "compare_pos",
-          k,
-          a_k,
-          b_k,
+          k: j,
+          a_k: ak,
+          b_k: bk,
           outcome: "diff",
-          maxLen,
-          digitsA,
-          digitsB,
-          decidedAt: k,
-          relation
+          maxLen: maxLen,
+          digitsA: digitsA,
+          digitsB: digitsB,
+          decidedAt: j,
+          relation: relation
         });
-        break; // El orden lexicográfico se detiene en la primera diferencia
+        break;
       }
     }
-
-    // Paso final: Conclusión y justificación por valor posicional
     timeline.push({
       type: "final",
-      maxLen,
-      digitsA,
-      digitsB,
-      decidedAt,
-      relation
+      maxLen: maxLen,
+      digitsA: digitsA,
+      digitsB: digitsB,
+      decidedAt: decidedAt,
+      relation: relation
     });
   }
 
   function render() {
-    const total = timeline.length;
-    const state = timeline[currentStep];
-    const N = state.maxLen - 1;
+    var total = timeline.length;
+    var state = timeline[currentStep];
+    var N = state.maxLen - 1;
+    badge.textContent = "Paso " + (currentStep + 1) + " de " + total;
 
-    badge.textContent = `Paso ${currentStep + 1} de${total}`;
-
-    // Determinar hasta qué potencia k ya hemos inspeccionado en este paso
-    let activeK = -1;
-    let inspectedDownTo = N + 1;
+    var activeK = -1;
+    var inspectedDownTo = N + 1;
     if (state.type === "compare_pos") {
       activeK = state.k;
       inspectedDownTo = state.k;
@@ -4775,215 +4836,179 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
       inspectedDownTo = state.decidedAt !== -1 ? state.decidedAt : 0;
     }
 
-    // 1. Renderizar expansiones en base 10 alineadas
-    const polyTermsA = [];
-    const polyTermsB = [];
+    var polyTermsA = [];
+    var polyTermsB = [];
+    for (var k = N; k >= 0; k--) {
+      var ak = state.digitsA[k];
+      var bk = state.digitsB[k];
+      var isPaddedA = k >= strA.length;
+      var isPaddedB = k >= strB.length;
+      var isDecisive = state.decidedAt === k && (state.type === "final" || activeK === k);
+      var isActive = activeK === k && !isDecisive;
+      var isIgnored = state.decidedAt !== -1 && k < state.decidedAt;
 
-    for (let k = N; k >= 0; k--) {
-      const a_k = state.digitsA[k];
-      const b_k = state.digitsB[k];
-      const isPaddedA = k >= strA.length;
-      const isPaddedB = k >= strB.length;
-
-      const isDecisive = state.decidedAt === k && (state.type === "final" || activeK === k);
-      const isActive = activeK === k && !isDecisive;
-      const isIgnored = state.decidedAt !== -1 && k < state.decidedAt;
-
-      let styleA = isPaddedA ? "color:#94a3b8;" : "color:#0f172a; font-weight:600;";
-      let styleB = isPaddedB ? "color:#94a3b8;" : "color:#0f172a; font-weight:600;";
+      var styleA = isPaddedA ? "color:#94a3b8;" : "color:#0f172a;font-weight:600;";
+      var styleB = isPaddedB ? "color:#94a3b8;" : "color:#0f172a;font-weight:600;";
 
       if (isDecisive) {
-        const winA = state.relation === ">";
+        var winA = state.relation === ">";
         styleA = winA
-          ? "background:#d1fae5; color:#047857; padding:1px 5px; border-radius:4px; font-weight:bold;"
-          : "background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px; font-weight:bold;";
+          ? "background:#d1fae5;color:#047857;padding:1px 5px;border-radius:4px;font-weight:bold;"
+          : "background:#fee2e2;color:#b91c1c;padding:1px 5px;border-radius:4px;font-weight:bold;";
         styleB = !winA
-          ? "background:#d1fae5; color:#047857; padding:1px 5px; border-radius:4px; font-weight:bold;"
-          : "background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px; font-weight:bold;";
+          ? "background:#d1fae5;color:#047857;padding:1px 5px;border-radius:4px;font-weight:bold;"
+          : "background:#fee2e2;color:#b91c1c;padding:1px 5px;border-radius:4px;font-weight:bold;";
       } else if (isActive) {
-        styleA = "background:#dbeafe; color:#1e40af; padding:1px 5px; border-radius:4px; font-weight:bold;";
-        styleB = "background:#dbeafe; color:#1e40af; padding:1px 5px; border-radius:4px; font-weight:bold;";
+        styleA = "background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:4px;font-weight:bold;";
+        styleB = "background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:4px;font-weight:bold;";
       } else if (isIgnored) {
         styleA = "color:#cbd5e1;";
         styleB = "color:#cbd5e1;";
       }
 
-      polyTermsA.push(`<span style="${styleA}">${a_k}</span>·10<sup>${k}</sup>`);
-      polyTermsB.push(`<span style="${styleB}">${b_k}</span>·10<sup>${k}</sup>`);
+      polyTermsA.push("<span style='" + styleA + "'>" + ak + "</span>·10<sup>" + k + "</sup>");
+      polyTermsB.push("<span style='" + styleB + "'>" + bk + "</span>·10<sup>" + k + "</sup>");
     }
 
-    polyPanel.innerHTML = `
-      <div><strong style="color:#2563eb;">A</strong> = ${strA.padStart(state.maxLen, " ")} = ${polyTermsA.join(" + ")}</div>
-      <div><strong style="color:#7c3aed;">B</strong> = ${strB.padStart(state.maxLen, " ")} = ${polyTermsB.join(" + ")}</div>
-    `;
+    polyPanel.innerHTML =
+      "<div><strong style='color:#2563eb;'>A</strong> = " + strA + " = " + polyTermsA.join(" + ") + "</div>" +
+      "<div><strong style='color:#7c3aed;'>B</strong> = " + strB + " = " + polyTermsB.join(" + ") + "</div>";
 
-    // 2. Renderizar grilla de tuplas lexicográficas (a_N, ..., a_0) y (b_N, ..., b_0)
-    let gridHtml = `
-      <div style="display:flex; flex-direction:column; gap:8px; margin-right:8px; font-family:'Courier New', Consolas, monospace; font-weight:bold; font-size:1.05rem;">
-        <div style="height:1.4rem; font-size:0.75rem; color:#64748b; font-family:system-ui,sans-serif;">Potencia</div>
-        <div style="height:2.4rem; display:flex; align-items:center; color:#2563eb;">Tupla a = (</div>
-        <div style="height:1.6rem; display:flex; align-items:center; color:#64748b; font-size:0.85rem;">Relación</div>
-        <div style="height:2.4rem; display:flex; align-items:center; color:#7c3aed;">Tupla b = (</div>
-      </div>
-    `;
+    var gridHtml =
+      "<div style='display:flex;flex-direction:column;gap:8px;margin-right:8px;font-family:monospace;font-weight:bold;font-size:1.02rem;'>" +
+      "<div style='height:1.4rem;font-size:0.75rem;color:#64748b;font-family:system-ui,sans-serif;'>Potencia</div>" +
+      "<div style='height:2.4rem;display:flex;align-items:center;color:#2563eb;'>a = (</div>" +
+      "<div style='height:1.6rem;display:flex;align-items:center;color:#64748b;font-size:0.82rem;'>Orden</div>" +
+      "<div style='height:2.4rem;display:flex;align-items:center;color:#7c3aed;'>b = (</div>" +
+      "</div>";
 
-    for (let k = N; k >= 0; k--) {
-      const a_k = state.digitsA[k];
-      const b_k = state.digitsB[k];
-      const isPaddedA = k >= strA.length;
-      const isPaddedB = k >= strB.length;
+    for (var m = N; m >= 0; m--) {
+      var am = state.digitsA[m];
+      var bm = state.digitsB[m];
+      var padAm = m >= strA.length;
+      var padBm = m >= strB.length;
+      var isInspected = m >= inspectedDownTo && state.type !== "normalize";
+      var isCurrent = m === activeK;
+      var isDec = state.decidedAt === m && isInspected;
+      var isSkip = state.decidedAt !== -1 && m < state.decidedAt && (state.type === "final" || activeK === state.decidedAt);
 
-      const isInspected = k >= inspectedDownTo && state.type !== "normalize";
-      const isCurrent = k === activeK;
-      const isDecisive = state.decidedAt === k && isInspected;
-      const isSkipped = state.decidedAt !== -1 && k < state.decidedAt && (state.type === "final" || activeK === state.decidedAt);
+      var bgCol = "#ffffff";
+      var borderCol = "1px solid #e2e8f0";
+      var relSym = "·";
+      var relCol = "#cbd5e1";
 
-      let bgCol = "#ffffff";
-      let borderCol = "1px solid #e2e8f0";
-      let relSymbol = "·";
-      let relColor = "#cbd5e1";
-
-      if (isDecisive) {
+      if (isDec) {
         bgCol = "#ecfdf5";
         borderCol = "2px solid #10b981";
-        relSymbol = state.relation;
-        relColor = "#047857";
+        relSym = escRel(state.relation);
+        relCol = "#047857";
       } else if (isCurrent) {
         bgCol = "#eff6ff";
         borderCol = "2px solid #3b82f6";
-        relSymbol = "=";
-        relColor = "#1d4ed8";
+        relSym = "=";
+        relCol = "#1d4ed8";
       } else if (isInspected) {
         bgCol = "#f1f5f9";
         borderCol = "1px solid #cbd5e1";
-        relSymbol = "=";
-        relColor = "#64748b";
-      } else if (isSkipped) {
+        relSym = "=";
+        relCol = "#64748b";
+      } else if (isSkip) {
         bgCol = "#f8fafc";
         borderCol = "1px dashed #cbd5e1";
-        relSymbol = "—";
-        relColor = "#cbd5e1";
+        relSym = "—";
+        relCol = "#cbd5e1";
       }
 
-      const comma = k > 0 ? "," : "";
+      var comma = m > 0 ? "," : "";
+      var colTextA = isSkip ? "#cbd5e1" : (padAm ? "#94a3b8" : "#0f172a");
+      var colTextB = isSkip ? "#cbd5e1" : (padBm ? "#94a3b8" : "#0f172a");
 
-      gridHtml += `
-        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-family:'Courier New', Consolas, monospace;">
-          <div style="height:1.4rem; font-size:0.78rem; font-family:system-ui,sans-serif; font-weight:600; color:${isCurrent \vert{}\vert{} isDecisive ? '#0f172a' : '#64748b'};">10<sup>${k}</sup></div>
-          <div style="width:2.8rem; height:2.4rem; display:flex; align-items:center; justify-content:center; background:${bgCol}; border:${borderCol}; border-radius:6px; font-size:1.3rem; font-weight:bold; color:${isSkipped ? '#cbd5e1' : (isPaddedA ? '#94a3b8' : '#0f172a')};">
-            ${a_k}${comma}
-          </div>
-          <div style="height:1.6rem; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.15rem; color:${relColor};">
-            ${relSymbol}
-          </div>
-          <div style="width:2.8rem; height:2.4rem; display:flex; align-items:center; justify-content:center; background:${bgCol}; border:${borderCol}; border-radius:6px; font-size:1.3rem; font-weight:bold; color:${isSkipped ? '#cbd5e1' : (isPaddedB ? '#94a3b8' : '#0f172a')};">
-            ${b_k}${comma}
-          </div>
-        </div>
-      `;
+      gridHtml +=
+        "<div style='display:flex;flex-direction:column;align-items:center;gap:8px;font-family:monospace;'>" +
+        "<div style='height:1.4rem;font-size:0.78rem;font-family:system-ui,sans-serif;font-weight:600;color:#475569;'>10<sup>" + m + "</sup></div>" +
+        "<div style='width:2.8rem;height:2.4rem;display:flex;align-items:center;justify-content:center;background:" + bgCol + ";border:" + borderCol + ";border-radius:6px;font-size:1.25rem;font-weight:bold;color:" + colTextA + ";'>" + am + comma + "</div>" +
+        "<div style='height:1.6rem;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.15rem;color:" + relCol + ";'>" + relSym + "</div>" +
+        "<div style='width:2.8rem;height:2.4rem;display:flex;align-items:center;justify-content:center;background:" + bgCol + ";border:" + borderCol + ";border-radius:6px;font-size:1.25rem;font-weight:bold;color:" + colTextB + ";'>" + bm + comma + "</div>" +
+        "</div>";
     }
 
-    gridHtml += `
-      <div style="display:flex; flex-direction:column; gap:8px; margin-left:2px; font-family:'Courier New', Consolas, monospace; font-weight:bold; font-size:1.05rem;">
-        <div style="height:1.4rem;"></div>
-        <div style="height:2.4rem; display:flex; align-items:center; color:#2563eb;">)</div>
-        <div style="height:1.6rem;"></div>
-        <div style="height:2.4rem; display:flex; align-items:center; color:#7c3aed;">)</div>
-      </div>
-    `;
+    gridHtml +=
+      "<div style='display:flex;flex-direction:column;gap:8px;margin-left:2px;font-family:monospace;font-weight:bold;font-size:1.02rem;'>" +
+      "<div style='height:1.4rem;'></div>" +
+      "<div style='height:2.4rem;display:flex;align-items:center;color:#2563eb;'>)</div>" +
+      "<div style='height:1.6rem;'></div>" +
+      "<div style='height:2.4rem;display:flex;align-items:center;color:#7c3aed;'>)</div>" +
+      "</div>";
 
     tupleGrid.innerHTML = gridHtml;
 
-    // 3. Renderizar bitácora de comparaciones y justificación algebraica
-    let logHtml = "";
+    var logHtml = "";
+    var relSafe = escRel(state.relation);
 
     if (state.type === "normalize") {
-      const diffLen = strA.length !== strB.length;
-      logHtml = `
-        <div style="color:#475569; font-family:system-ui,sans-serif; font-size:0.95rem;">
-          ${diffLen
-            ? `Como los números tienen distinta cantidad de cifras (${strA.length} y ${strB.length}), completamos con <b>0</b> a la izquierda hasta alcanzar la misma longitud <b>${state.maxLen}</b> (grado máximo 10<sup>${N}</sup>). Sin este paso, el orden de cadenas de texto compararía potencias distintas.`
-            : `Ambos números ya tienen la misma cantidad de cifras (<b>${state.maxLen}</b>), por lo que sus tuplas de coeficientes en base 10 tienen longitud ${state.maxLen}.`}
-          Presiona <b>Siguiente →</b> para iniciar el recorrido desde <b>10<sup>${N}</sup></b>.
-        </div>
-      `;
+      var diffLen = strA.length !== strB.length;
+      logHtml = "<div style='color:#475569;font-family:system-ui,sans-serif;font-size:0.95rem;'>" +
+        (diffLen
+          ? "Como los números tienen distinta cantidad de cifras (" + strA.length + " y " + strB.length + "), completamos con <b>0</b> a la izquierda hasta igualar la longitud a <b>" + state.maxLen + "</b> (grado máximo 10<sup>" + N + "</sup>). "
+          : "Ambos números tienen longitud <b>" + state.maxLen + "</b>, por lo que sus tuplas en base 10 ya están alineadas desde 10<sup>" + N + "</sup> hasta 10<sup>0</sup>. ") +
+        "Haz clic en <b>Siguiente →</b> para recorrer de izquierda a derecha.</div>";
     } else {
-      const endStepIdx = state.type === "final" ? timeline.length - 2 : currentStep;
-
-      for (let idx = 1; idx <= endStepIdx; idx++) {
-        const st = timeline[idx];
-        const isLatest = idx === currentStep;
+      var endIdx = state.type === "final" ? timeline.length - 2 : currentStep;
+      for (var idx = 1; idx <= endIdx; idx++) {
+        var st = timeline[idx];
+        var isLatest = idx === currentStep;
         if (st.outcome === "equal") {
-          logHtml += `
-            <div style="padding:7px 12px; border-radius:6px; background:${isLatest ? '#eff6ff' : '#ffffff'}; border:1px solid ${isLatest ? '#93c5fd' : '#e2e8f0'};">
-              <span style="color:#64748b;">[k = ${st.k} \vert{} 10<sup>${st.k}</sup>]</span>
-              a<sub>${st.k}</sub> = ${st.a_k} y b<sub>${st.k}</sub> = ${st.b_k} → <b>${st.a_k} = ${st.b_k}</b> (empate, pasamos a 10<sup>${st.k - 1 >= 0 ? st.k - 1 : 'fin'}</sup>)
-            </div>
-          `;
+          var nextPow = st.k - 1 >= 0 ? "10<sup>" + (st.k - 1) + "</sup>" : "fin";
+          logHtml += "<div style='padding:7px 12px;border-radius:6px;background:" + (isLatest ? "#eff6ff" : "#ffffff") + ";border:1px solid " + (isLatest ? "#93c5fd" : "#e2e8f0") + ";'>" +
+            "<span style='color:#64748b;'>[k = " + st.k + " | 10<sup>" + st.k + "</sup>]</span> " +
+            "a<sub>" + st.k + "</sub> = " + st.a_k + ", b<sub>" + st.k + "</sub> = " + st.b_k + " → <b>" + st.a_k + " = " + st.b_k + "</b> (empate, pasamos a " + nextPow + ")" +
+            "</div>";
         } else {
-          logHtml += `
-            <div style="padding:9px 12px; border-radius:6px; background:#ecfdf5; border:1px solid #6ee7b7;">
-              <span style="color:#047857; font-weight:bold;">[k = ${st.k} \vert{} 10<sup>${st.k}</sup>]</span>
-              a<sub>${st.k}</sub> =${st.a_k} y b<sub>${st.k}</sub> =${st.b_k} → <strong style="color:#047857;">${st.a_k} ${st.relation}${st.b_k}</strong>
-              (¡Primera diferencia encontrada! Se detiene la búsqueda).
-            </div>
-          `;
+          logHtml += "<div style='padding:9px 12px;border-radius:6px;background:#ecfdf5;border:1px solid #6ee7b7;'>" +
+            "<span style='color:#047857;font-weight:bold;'>[k = " + st.k + " | 10<sup>" + st.k + "</sup>]</span> " +
+            "a<sub>" + st.k + "</sub> = " + st.a_k + ", b<sub>" + st.k + "</sub> = " + st.b_k + " → <strong style='color:#047857;'>" + st.a_k + " " + escRel(st.relation) + " " + st.b_k + "</strong> (¡Primera diferencia! Se detiene el proceso)." +
+            "</div>";
         }
       }
 
       if (state.type === "final") {
         if (state.relation === "=") {
-          logHtml += `
-            <div style="margin-top:6px; padding:14px 16px; border-radius:8px; background:#eff6ff; border:2px solid #3b82f6;">
-              <div style="font-family:system-ui,sans-serif; font-size:0.85rem; font-weight:700; text-transform:uppercase; color:#1d4ed8; margin-bottom:4px;">Veredicto Lexicográfico</div>
-              <div style="font-size:1.15rem; font-weight:bold; color:#0f172a;">a = b &nbsp;⟹&nbsp; ${strA} =${strB}</div>
-              <div style="font-family:system-ui,sans-serif; font-size:0.9rem; color:#334155; margin-top:4px;">Coinciden todos los coeficientes desde 10<sup>${N}</sup> hasta 10<sup>0</sup>; por unicidad de la representación en base 10, representan el mismo número natural.</div>
-            </div>
-          `;
+          logHtml += "<div style='margin-top:6px;padding:14px 16px;border-radius:8px;background:#eff6ff;border:2px solid #3b82f6;'>" +
+            "<div style='font-family:system-ui,sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;color:#1d4ed8;margin-bottom:4px;'>Veredicto Lexicográfico</div>" +
+            "<div style='font-size:1.15rem;font-weight:bold;color:#0f172a;'>a = b &nbsp;⟹&nbsp; " + strA + " = " + strB + "</div>" +
+            "<div style='font-family:system-ui,sans-serif;font-size:0.9rem;color:#334155;margin-top:4px;'>Coinciden todos los coeficientes desde 10<sup>" + N + "</sup> hasta 10<sup>0</sup>.</div>" +
+            "</div>";
         } else {
-          const k = state.decidedAt;
-          const largerName = state.relation === ">" ? "A" : "B";
-          const smallerName = state.relation === ">" ? "B" : "A";
-          const largerStr = state.relation === ">" ? strA : strB;
-          const smallerStr = state.relation === ">" ? strB : strA;
-          const diffCoeff = Math.abs(state.digitsA[k] - state.digitsB[k]);
+          var kd = state.decidedAt;
+          var diffC = Math.abs(state.digitsA[kd] - state.digitsB[kd]);
+          var largerName = state.relation === ">" ? "A" : "B";
+          var smallerName = state.relation === ">" ? "B" : "A";
+          var minAdv = String(diffC) + pow10Str(kd).slice(1);
+          var maxTail = ninesStr(kd);
+          var note = kd > 0
+            ? "En <b>10<sup>" + kd + "</sup></b>, " + largerName + " supera a " + smallerName + " en al menos <b>" + diffC + "·10<sup>" + kd + "</sup> = " + minAdv + "</b>. Como cualquier combinación en las posiciones menores suma a lo sumo <b>10<sup>" + kd + "</sup> − 1 = " + maxTail + "</b>, ninguna cifra a la derecha puede revertir esta desigualdad."
+            : "Ambos números empataron desde 10<sup>" + N + "</sup> hasta 10<sup>1</sup> y desempataron en las unidades (10<sup>0</sup>).";
 
-          // Calcular las colas inferiores (de k-1 a 0) para mostrar por qué no pueden revertir la desigualdad
-          const powK = 10n ** BigInt(k);
-          const tailMask = powK;
-          const tailLarger = (BigInt(largerStr) % tailMask).toString();
-          const tailSmaller = (BigInt(smallerStr) % tailMask).toString();
-          const maxPossibleTail = (powK - 1n).toString();
-
-          const boundNote = k > 0
-            ? `En <b>10<sup>${k}</sup></b>,${largerName} supera a ${smallerName} en al menos <b>${diffCoeff}·10<sup>${k}</sup> =${(BigInt(diffCoeff) * powK).toString()}</b>. Incluso la cola máxima posible en las posiciones menores (10<sup>${k - 1}</sup>…10<sup>0</sup>) es <b>10<sup>${k}</sup> − 1 =${maxPossibleTail}</b> (aquí ${smallerName} tiene cola${tailSmaller} y ${largerName} tiene cola${tailLarger}), por lo que ninguna cifra a la derecha puede revertir el orden.`
-            : `Ambos números coinciden desde 10<sup>${N}</sup> hasta 10<sup>1</sup> y desempatan en las unidades (10<sup>0</sup>).`;
-
-          logHtml += `
-            <div style="margin-top:6px; padding:14px 16px; border-radius:8px; background:#ecfdf5; border:2px solid #10b981;">
-              <div style="font-family:system-ui,sans-serif; font-size:0.85rem; font-weight:700; text-transform:uppercase; color:#047857; margin-bottom:4px;">Veredicto Lexicográfico y Justificación en Base 10</div>
-              <div style="font-size:1.2rem; font-weight:bold; color:#1d4ed8;">
-                a ${state.relation}<sub>lex</sub> b &nbsp;⟺&nbsp; ${strA} ${state.relation}${strB}
-              </div>
-              <div style="font-family:system-ui,sans-serif; font-size:0.92rem; color:#1e293b; margin-top:6px; line-height:1.55;">
-                ${boundNote}
-              </div>
-            </div>
-          `;
+          logHtml += "<div style='margin-top:6px;padding:14px 16px;border-radius:8px;background:#ecfdf5;border:2px solid #10b981;'>" +
+            "<div style='font-family:system-ui,sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;color:#047857;margin-bottom:4px;'>Veredicto Lexicográfico y Cota en Base 10</div>" +
+            "<div style='font-size:1.2rem;font-weight:bold;color:#1d4ed8;'>a " + relSafe + "<sub>lex</sub> b &nbsp;⟺&nbsp; " + strA + " " + relSafe + " " + strB + "</div>" +
+            "<div style='font-family:system-ui,sans-serif;font-size:0.92rem;color:#1e293b;margin-top:6px;line-height:1.55;'>" + note + "</div>" +
+            "</div>";
         }
       }
     }
-
     logPanel.innerHTML = logHtml;
 
-    // 4. Descripción superior del paso actual
     if (state.type === "normalize") {
-      desc.innerHTML = `<strong>1. Alineación de grado máximo:</strong> Escribimos <b>${strA}</b> y <b>${strB}</b> como tuplas de longitud <b>${state.maxLen}</b> ordenadas desde <b>10<sup>${N}</sup></b> hasta <b>10<sup>0</sup></b>.`; } else if (state.type === "compare_pos") { if (state.outcome === "equal") { desc.innerHTML = `<strong>Comparando 10<sup>${state.k}</sup>:</strong> Los coeficientes coinciden (<b>${state.a_k} =${state.b_k}</b>). El orden lexicográfico avanza a la siguiente potencia menor.`;
+      desc.innerHTML = "<strong>1. Alineación de grado máximo:</strong> Expresamos <b>" + strA + "</b> y <b>" + strB + "</b> como tuplas de longitud <b>" + state.maxLen + "</b> ordenadas desde <b>10<sup>" + N + "</sup></b> hasta <b>10<sup>0</sup></b>.";
+    } else if (state.type === "compare_pos") {
+      if (state.outcome === "equal") {
+        desc.innerHTML = "<strong>Comparando 10<sup>" + state.k + "</sup>:</strong> Los coeficientes son iguales (<b>" + state.a_k + " = " + state.b_k + "</b>). Pasamos a la siguiente potencia menor.";
       } else {
-        desc.innerHTML = `<strong>¡Desempate en 10<sup>${state.k}</sup>!</strong> Encontramos el primer índice distinto: <b>${state.a_k} ${state.relation}${state.b_k}</b>. No hace falta mirar las cifras restantes a la derecha.`;
+        desc.innerHTML = "<strong>¡Desempate en 10<sup>" + state.k + "</sup>!</strong> Primera diferencia hallada: <b>" + state.a_k + " " + escRel(state.relation) + " " + state.b_k + "</b>. Las cifras restantes a la derecha quedan descartadas.";
       }
-    } else if (state.type === "final") {
-      desc.innerHTML = `<strong>Resultado final:</strong> Por orden lexicográfico sobre las expansiones normalizadas en base 10, concluimos que <strong style="color:#1d4ed8;">${strA} ${state.relation}${strB}</strong>.`;
+    } else {
+      desc.innerHTML = "<strong>Resultado final:</strong> Por orden lexicográfico sobre las tuplas normalizadas en base 10, concluimos que <strong style='color:#1d4ed8;'>" + strA + " " + relSafe + " " + strB + "</strong>.";
     }
 
     btnPrev.disabled = currentStep === 0;
@@ -4992,15 +5017,13 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
 
   function loadInputs() {
     stopAuto();
-    const cA = sanitizeNatural(inpA.value);
-    const cB = sanitizeNatural(inpB.value);
-
+    var cA = sanitizeNatural(inpA.value);
+    var cB = sanitizeNatural(inpB.value);
     if (cA === null || cB === null) {
       errBox.style.display = "block";
-      errBox.textContent = "Por favor, introduce únicamente números naturales válidos (dígitos del 0 al 9).";
+      errBox.textContent = "Introduce únicamente números naturales válidos (dígitos del 0 al 9).";
       return;
     }
-
     errBox.style.display = "none";
     strA = cA;
     strB = cB;
@@ -5012,42 +5035,37 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
   }
 
   btnCalc.addEventListener("click", loadInputs);
-  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
-  inpB.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+  inpA.addEventListener("keydown", function(e) { if (e.key === "Enter") loadInputs(); });
+  inpB.addEventListener("keydown", function(e) { if (e.key === "Enter") loadInputs(); });
 
-  document.querySelectorAll(".lx-preset").forEach(btn => {
-    btn.addEventListener("click", () => {
-      inpA.value = btn.getAttribute("data-a");
-      inpB.value = btn.getAttribute("data-b");
+  var chips = document.querySelectorAll(".lx-chip");
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener("click", function() {
+      inpA.value = this.getAttribute("data-a");
+      inpB.value = this.getAttribute("data-b");
       loadInputs();
     });
-  });
+  }
 
-  btnNext.addEventListener("click", () => {
+  btnNext.addEventListener("click", function() {
     stopAuto();
     if (currentStep < timeline.length - 1) { currentStep++; render(); }
   });
-
-  btnPrev.addEventListener("click", () => {
+  btnPrev.addEventListener("click", function() {
     stopAuto();
     if (currentStep > 0) { currentStep--; render(); }
   });
-
-  btnReset.addEventListener("click", () => {
+  btnReset.addEventListener("click", function() {
     stopAuto();
     currentStep = 0;
     render();
   });
-
-  btnPlay.addEventListener("click", () => {
-    if (timer) {
-      stopAuto();
-      return;
-    }
+  btnPlay.addEventListener("click", function() {
+    if (timer) { stopAuto(); return; }
     if (currentStep === timeline.length - 1) currentStep = 0;
     render();
     btnPlay.textContent = "⏸ Pausar";
-    timer = setInterval(() => {
+    timer = setInterval(function() {
       if (currentStep < timeline.length - 1) {
         currentStep++;
         render();
@@ -5059,7 +5077,7 @@ Figura&nbsp;2: El conjunto <img src="https://latex.codecogs.com/png.latex?B%20=%
 
   buildTimeline();
   render();
-})();
+});
 </script>
 
 
