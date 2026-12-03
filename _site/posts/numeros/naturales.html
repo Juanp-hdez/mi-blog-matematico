@@ -2505,7 +2505,7 @@ entonces <span class="math inline">\(\mathbb{N} \subseteq A\)</span>. Es decir, 
 <h4 class="anchored" data-anchor-id="representación-gráfica-de-los-números-naturales"><span style="color: #e92121;">Representación gráfica de los números naturales</span></h4>
 <p>Observe que <span class="math inline">\(0 &lt; n\)</span> para todo <span class="math inline">\(n \in \mathbb{N} \setminus \{0\}\)</span>, y que si <span class="math inline">\(n,m \in \mathbb{N}\)</span> son tales que <span class="math inline">\(n &lt; m\)</span>, entonces <span class="math inline">\(S(n) &lt; S(m)\)</span>.</p>
 <p>Vamos a representar los números naturales de izquierda a derecha comenzando con el menor que es el <span class="math inline">\(0\)</span> y continuando con sus sucesores, como muestra la siguiente figura:</p>
-<div id="f5efd1ad" class="cell" data-execution_count="1">
+<div id="91bba89f" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2515,7 +2515,7 @@ entonces <span class="math inline">\(\mathbb{N} \subseteq A\)</span>. Es decir, 
 </div>
 </div>
 <p>En general, dados <span class="math inline">\(n,m \in \mathbb{N}\)</span> con <span class="math inline">\(n &lt;m\)</span>, gráficamente los representaremos con <span class="math inline">\(m\)</span> a la derecha de <span class="math inline">\(n\)</span>, como muestra la siguiente figura:</p>
-<div id="2b5014ab" class="cell" data-execution_count="2">
+<div id="adcc8a69" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4761,7 +4761,8 @@ n=r_{1}10^{t_{1}} + r_{2}10^{t_{2}}+ \cdots + r_{k}10^{t_{k}} \label{eq:ub10}
 <section id="relación-de-orden-en-base-10" class="level4">
 <h4 class="anchored" data-anchor-id="relación-de-orden-en-base-10"><a href="#order-pow10-interactive" style="color: #e92121;">Relación de orden en base <span class="math inline">\(10\)</span></a></h4>
 <p>Como vimos anteriormente, en el conjunto de los números naturales <span class="math inline">\(\mathbb{N}\)</span> tenemos una relación de orden total, definida como <span class="math inline">\(n \leq m\)</span> si y solo si <span class="math inline">\(m=n+k\)</span> para algún <span class="math inline">\(k \in \mathbb{N}\)</span>.</p>
-<p>Al representar los números naturales en base <span class="math inline">\(10\)</span>, esta relación de orden se traduce en un orden lexicográfico (que corresponde a como se ordenan las palabras en un diccionario), es decir, si tenemos <span class="math inline">\(n=a_{k}a_{k-1} \cdots a_{1}a_{0}\)</span> y <span class="math inline">\(m=b_{l}b_{l-1} \cdots b_{1}b_{0}\)</span>, entonces <span class="math inline">\(n &lt; m\)</span> si y solo si el primer dígito diferente es menor en <span class="math inline">\(n\)</span> que en <span class="math inline">\(m\)</span>.</p>
+<p>Al representar los números naturales en base <span class="math inline">\(10\)</span>, esta relación de orden se traduce en un orden lexicográfico (que corresponde a como se ordenan las palabras en un diccionario), es decir, si tenemos <span class="math inline">\(n=a_{k}a_{k-1} \cdots a_{1}a_{0}\)</span> y <span class="math inline">\(m=b_{l}b_{l-1} \cdots b_{1}b_{0}\)</span> lo primero es igualar la longitud de los números completando con ceros a la izquierda y luego decimos que <span class="math inline">\(n &lt; m\)</span> si y solo si el primer dígito diferente es menor en <span class="math inline">\(n\)</span> que en <span class="math inline">\(m\)</span>.</p>
+<p>Observe que si <span class="math inline">\(k \neq l\)</span>, por ejemplo si <span class="math inline">\(k &gt; l\)</span>, entonces <span class="math inline">\(n &gt; m\)</span> ya que el primer dígito de <span class="math inline">\(n\)</span> es mayor que el primer dígito de <span class="math inline">\(m\)</span> (ya que el primer dígito de <span class="math inline">\(m\)</span> es cero). Esto quiere decir que el número con más dígitos es mayor que el número con menos dígitos, y si tienen la misma cantidad de dígitos, entonces se comparan dígito a dígito de izquierda a derecha.</p>
 </section>
 <section id="ejemplo-interactivo-de-orden-lexicográfico" class="level4">
 <h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-orden-lexicográfico"><a href="#order-pow10-interactive" style="color: #e92121;">Ejemplo interactivo de orden lexicográfico</a></h4>

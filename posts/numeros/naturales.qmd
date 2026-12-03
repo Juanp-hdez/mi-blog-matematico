@@ -4866,7 +4866,9 @@ Usa los controles para ver cómo va apareciendo cada cifra $b_k$ de derecha a iz
 
 Como vimos anteriormente, en el conjunto de los números naturales $\mathbb{N}$ tenemos una relación de orden total, definida como $n \leq m$ si y solo si $m=n+k$ para algún $k \in \mathbb{N}$.
 
-Al representar los números naturales en base $10$, esta relación de orden se traduce en un orden lexicográfico (que corresponde a como se ordenan las palabras en un diccionario), es decir, si tenemos $n=a_{k}a_{k-1} \cdots a_{1}a_{0}$ y $m=b_{l}b_{l-1} \cdots b_{1}b_{0}$, entonces $n < m$ si y solo si el primer dígito diferente es menor en $n$ que en $m$.
+Al representar los números naturales en base $10$, esta relación de orden se traduce en un orden lexicográfico (que corresponde a como se ordenan las palabras en un diccionario), es decir, si tenemos $n=a_{k}a_{k-1} \cdots a_{1}a_{0}$ y $m=b_{l}b_{l-1} \cdots b_{1}b_{0}$ lo primero es igualar la longitud de los números completando con ceros a la izquierda y luego decimos que $n < m$ si y solo si el primer dígito diferente es menor en $n$ que en $m$.
+
+Observe que si $k \neq l$, por ejemplo si $k > l$, entonces $n > m$ ya que el primer dígito de $n$ es mayor que el primer dígito de $m$ (ya que el primer dígito de $m$ es cero). Esto quiere decir que el número con más dígitos es mayor que el número con menos dígitos, y si tienen la misma cantidad de dígitos, entonces se comparan dígito a dígito de izquierda a derecha.
 
 #### [Ejemplo interactivo de orden lexicográfico](#order-pow10-interactive){style="color: #e92121;"}
 
