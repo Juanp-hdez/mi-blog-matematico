@@ -2908,22 +2908,17 @@ Esto nos permite representar todo número natural como una secuencia $a_{k}a_{k-
 La representación anterior permite ver que la aritmética de los números naturales, depende solamente de la aritmética de los primeros términos $0,1, \dots, 9$. 
 
 Supongamos que queremos sumar dos números naturales con representaciones $$n=a_{k}a_{k-1} \cdots a_{1}a_{0}$$ y $$m=b_{s}b_{s-1} \cdots b_{1}b_{0}.$$ Supongamos sin pérdidad de generalidad que $k \geq s$, luego podemos escribir $m=b_{k}b_{k-1} \cdots b_{s+1}b_{s} \cdots b_{1}b_{0}$ con $b_{i}=0$ para $i=s+1, \dots, k$.
-De la propiedad distributiva se sigue que $$n+m=(a_{k}+b_{k}) \cdot 10^{k}+ \cdots +(a_{s}+b_{s}) \cdot 10^{s}+ \cdots +(a_{1}+b_{1}) \cdot 10^{1}+(a_{0}+b_{0}) \cdot 10^{0},$$ pero note que en esta expresi\'on no podemos garantizar que $a_{i}+b_{i} < 10$, es decir, esta no corresponde necesariamente a la escritura en base $10$ del número $n+m$.
-Analicemos la expresión anterior de derecha a izquierda. Usando el [algoritmo de la división](#div) podemos escribir $$a_{0}+b_{0}=c_{0}10+r_{0},$$ con $0 \leq r_{0} \leq 9$. Note que como $0 \leq a_{0},b_{0} < 10$ entonces $a_{0}+b_{0} < 2 \cdot 10$, y por lo tanto $0 \leq c_{0} \leq 1$. Esto permite escribir $$n+m=(a_{k}+b_{k}) \cdot 10^{k}+ \cdots +(a_{s}+b_{s}) \cdot 10^{s}+ \cdots +(a_{1}+b_{1}+c_{0}) \cdot 10^{1}+r_{0} \cdot 10^{0}.$$ Observemos en general que si $k,s \in \mathbb{N}$ son tales que $0 \leq k,s \leq 9$, entonces $k+s+1 < 2 \cdot 10.$ En efecto, $$2 \cdot 10= 10+10=(9+1)+(9+1)=9+9+1+1=S(9+9+1),$$ luego $k+s+1 \leq 9+9+1 < S(9+9+1)=2 \cdot 10$.
+De la propiedad distributiva se sigue que $$n+m=(a_{k}+b_{k}) \cdot 10^{k}+ \cdots +(a_{s}+b_{s}) \cdot 10^{s}+ \cdots +(a_{1}+b_{1}) \cdot 10^{1}+(a_{0}+b_{0}) \cdot 10^{0},$$ pero note que en esta expresión no podemos garantizar que $a_{i}+b_{i} < 10$, es decir, esta no corresponde necesariamente a la escritura en base $10$ del número $n+m$.
+Analicemos la expresión anterior de derecha a izquierda. 
+
+Usando el [algoritmo de la división](#div) podemos escribir $$a_{0}+b_{0}=c_{0}10+r_{0},$$ con $0 \leq r_{0} \leq 9$. Note que como $0 \leq a_{0},b_{0} < 10$ entonces $a_{0}+b_{0} < 2 \cdot 10$, y por lo tanto $0 \leq c_{0} \leq 1$. Esto permite escribir $$n+m=(a_{k}+b_{k}) \cdot 10^{k}+ \cdots +(a_{s}+b_{s}) \cdot 10^{s}+ \cdots +(a_{1}+b_{1}+c_{0}) \cdot 10^{1}+r_{0} \cdot 10^{0}.$$ Observemos en general que si $k,s \in \mathbb{N}$ son tales que $0 \leq k,s \leq 9$, entonces $k+s+1 < 2 \cdot 10.$ En efecto, $$2 \cdot 10= 10+10=(9+1)+(9+1)=9+9+1+1=S(9+9+1),$$ luego $k+s+1 \leq 9+9+1 < S(9+9+1)=2 \cdot 10$.
+
 Repitiendo lo anterior con el término $a_{1}+b_{1}+c_{0}$ tenemos que $$a_{1}+b_{1}+c_{0}=c_{1} \cdot 10 + r_{1}$$ con $0 \leq r_{1} \leq 9$ y con $0 \leq c_{1} \leq 1$, ya que de la observación anterior se tiene que $a_{1}+b_{1}+c_{0} < 2 \cdot 10$. Así, $$n+m=(a_{k}+b_{k}) \cdot 10^{k}+ \cdots +(a_{2}+b_{2}+c_{1}) \cdot 10^{2} + r_{1} \cdot 10^{1}+r_{0} \cdot 10^{0}.$$
 Continuando de esta manera obtenemos que $$n+m=(a_{k}+b_{k}+c_{k-1}) \cdot 10^{k}+r_{k-1} \cdot 10^{k-1}+ \cdots + r_{1} \cdot 10^{1}+r_{0} \cdot 10^{0},$$ con $0 \leq r_{i} \leq 9$ para $i=1, \dots, k-1,$ y finalmente escribiendo $a_{k}+b_{k}+c_{k-1}=c_{k} \cdot 10+ r_{k}$ con $0 \leq r_{k} \leq 9$ y $0 \leq c_{k} \leq 1$, obtenemos $$n+m=c_{k} \cdot 10^{k+1}+r_{k} \cdot 10^{k}+ \cdots + r_{1} \cdot 10^{1}+ r_{0} \cdot 10^{0}$$ la escritura en base $10$ para $n+m$.
 
 #### [Ejemplo interactivo de suma en base $10$]{style="color: #e92121;"}
 
-Dados dos números naturales $A = \sum_{k=0}^{n} a_k \cdot 10^k$ y $B = \sum_{k=0}^{n} b_k \cdot 10^k$, al sumarlos término a término obtenemos una combinación lineal de potencias de $10$:
-
-$$A + B = \sum_{k=0}^{n} (a_k + b_k) \cdot 10^k = \sum_{k=0}^{n} c_k \cdot 10^k$$
-
-Como algunos coeficientes $c_k$ pueden ser mayores o iguales a $10$, aplicamos **recursivamente** desde $k = 0$ el algoritmo de la división ($c_k = 10 \cdot q_k + r_k$, con $0 \le r_k < 10$) y usamos la ley de exponentes:
-
-$$(10 \cdot q_k + r_k)\cdot 10^k = q_k \cdot 10^{k+1} + r_k \cdot 10^k$$
-
-reescribiendo la suma paso a paso hasta alcanzar la **única representación canónica en base $10$**.
+Introduzca dos números naturales y observe cómo se realiza la suma en base $10$.
 
 ```{=html}
 <div id="poly-add-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 980px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
@@ -3749,6 +3744,421 @@ Continuando de esta manera obtenemos que $$n \cdot c=(a_{k} \cdot c + c_{k-1}) \
 Finalmente, $a_{k} \cdot c + c_{k-1}< 9 \cdot 10$, por lo tanto, del algoritmo de la división se sigue que $a_{k} \cdot c + c_{k-1}=c_{k} \cdot 10 + r_{k}$ con $0 \leq r_{k} \leq 9$ y $0 \leq c_{k} < 9$. Por lo tanto, $$n \cdot c=c_{k} \cdot 10^{k+1}+r_{k} \cdot 10^{k}+r_{k-1} \cdot 10^{k-1}+ \cdots + r_{1} \cdot 10^{1}+r_{0} \cdot 10^{0},$$ con $0 \leq r_{i} \leq 9$ para todo $i=0,1,2, \ldots, k$.
 
 #### [Ejemplo interactivo de multiplicación por un dígito](#mult-interactive){style="color: #e92121;"}
+
+```{=html}
+<div id="poly-mult1d-app" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 980px; margin: 20px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+
+  <!-- Entrada de números -->
+  <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
+    <div style="flex: 2; min-width: 180px;">
+      <label for="pm-inp-a" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Número natural (A)</label>
+      <input id="pm-inp-a" type="text" inputmode="numeric" value="30258" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <div style="flex: 1; min-width: 140px;">
+      <label for="pm-inp-d" style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 4px;">Dígito multiplicador (0–9)</label>
+      <input id="pm-inp-d" type="text" inputmode="numeric" maxlength="1" value="7" style="width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1.05rem; font-family: monospace; border: 1px solid #94a3b8; border-radius: 6px;">
+    </div>
+    <button id="pm-btn-calc" style="padding: 9px 18px; background: #0f172a; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cargar números</button>
+  </div>
+
+  <div id="pm-error" style="display: none; padding: 10px 14px; margin-bottom: 16px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.9rem;"></div>
+
+  <!-- Controles de reproducción -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <span id="pm-badge" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;">Paso 1</span>
+      <label style="font-size: 0.9rem; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="pm-chk-history" checked> Mantener historial de reescrituras
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <button id="pm-btn-reset" style="padding: 7px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">↺ Reiniciar</button>
+      <button id="pm-btn-prev" style="padding: 7px 14px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 600;">← Anterior</button>
+      <button id="pm-btn-play" style="padding: 7px 14px; border: none; background: #10b981; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">▶ Reproducir</button>
+      <button id="pm-btn-next" style="padding: 7px 14px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; font-weight: 600;">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- Explicación dinámica -->
+  <div id="pm-desc" style="min-height: 58px; padding: 12px 16px; background: #f1f5f9; border-left: 4px solid #2563eb; border-radius: 6px; margin-bottom: 16px; font-size: 1rem; color: #1e293b; line-height: 1.5;"></div>
+
+  <!-- Leyenda visual -->
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.84rem; color: #475569;">
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#fef3c7; border:1px solid #f59e0b; margin-right:5px;"></span>Coeficiente impropio (≥ 10)</span>
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#fee2e2; border:1px solid #ef4444; margin-right:5px;"></span>Cociente <b>q</b> transferido a 10<sup>k+1</sup></span>
+    <span><span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:#d1fae5; border:1px solid #10b981; margin-right:5px;"></span>Residuo canónico <b>r ∈ {0..9}</b> fijado</span>
+  </div>
+
+  <!-- Sección 1: Expansión inicial y producto distributivo término a término -->
+  <div style="background: #f8fafc; padding: 16px 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; overflow-x: auto;">
+    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 10px;">1. Expansión en Base 10 y Propiedad Distributiva</div>
+    <div id="pm-init-panel" style="font-family: 'Courier New', Consolas, monospace; font-size: 1rem; line-height: 1.85; min-width: max-content;"></div>
+  </div>
+
+  <!-- Sección 2: Lupa del Algoritmo de la División en el paso actual -->
+  <div id="pm-div-box" style="display: none; background: #fffbeb; padding: 14px 20px; border-radius: 8px; border: 1px solid #fde68a; margin-bottom: 18px; overflow-x: auto;">
+    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #b45309; margin-bottom: 8px;">2. Aplicación del Algoritmo de la División en el Término Actual</div>
+    <div id="pm-div-detail" style="font-family: 'Courier New', Consolas, monospace; font-size: 1.02rem; color: #1e293b; line-height: 1.7;"></div>
+  </div>
+
+  <!-- Sección 3: Reescritura recursiva en base 10 -->
+  <div style="background: #f8fafc; padding: 16px 20px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;">
+    <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 10px;">3. Reescritura Recursiva de A × d en Base 10</div>
+    <div id="pm-rewrite-panel" style="font-family: 'Courier New', Consolas, monospace; font-size: 1.02rem; line-height: 1.9; display: flex; flex-direction: column; gap: 8px; min-width: max-content;"></div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  let strA = "30258";
+  let digitD = 7;
+  let timeline = [];
+  let currentStep = 0;
+  let timer = null;
+
+  const inpA = document.getElementById("pm-inp-a");
+  const inpD = document.getElementById("pm-inp-d");
+  const errBox = document.getElementById("pm-error");
+  const chkHistory = document.getElementById("pm-chk-history");
+  const badge = document.getElementById("pm-badge");
+  const desc = document.getElementById("pm-desc");
+  const initPanel = document.getElementById("pm-init-panel");
+  const divBox = document.getElementById("pm-div-box");
+  const divDetail = document.getElementById("pm-div-detail");
+  const rewritePanel = document.getElementById("pm-rewrite-panel");
+  const btnPrev = document.getElementById("pm-btn-prev");
+  const btnNext = document.getElementById("pm-btn-next");
+  const btnPlay = document.getElementById("pm-btn-play");
+  const btnReset = document.getElementById("pm-btn-reset");
+  const btnCalc = document.getElementById("pm-btn-calc");
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btnPlay.textContent = "▶ Reproducir";
+    }
+  }
+
+  function sanitizeNatural(val) {
+    const clean = val.trim();
+    if (!/^\d+$/.test(clean)) return null;
+    return clean.replace(/^0+(?=\d)/, "");
+  }
+
+  function buildTimeline() {
+    timeline = [];
+    const len = strA.length;
+    const digitsA = [];
+    const rawProds = [];
+
+    for (let k = 0; k < len; k++) {
+      const a_k = Number(strA[len - 1 - k]);
+      digitsA.push(a_k);
+      rawProds.push(a_k * digitD);
+    }
+
+    // Estado 0: Escritura de A en base 10
+    timeline.push({
+      type: "expand",
+      digitsA: [...digitsA],
+      len
+    });
+
+    // Estado 1: Multiplicación término a término por d (sin normalizar)
+    timeline.push({
+      type: "dist_mult",
+      digitsA: [...digitsA],
+      coeffs: [...rawProds],
+      fixedUpTo: -1,
+      len
+    });
+
+    // Estados recursivos: aplicación sucesiva del algoritmo de la división desde k = 0
+    let coeffs = [...rawProds];
+    let k = 0;
+    while (k < coeffs.length) {
+      const c_k = coeffs[k];
+      const q = Math.floor(c_k / 10);
+      const r = c_k % 10;
+
+      const prevCoeffs = [...coeffs];
+      coeffs[k] = r;
+      let addedNewPower = false;
+
+      if (q > 0) {
+        if (k + 1 < coeffs.length) {
+          coeffs[k + 1] += q;
+        } else {
+          coeffs.push(q);
+          addedNewPower = true;
+        }
+      }
+
+      timeline.push({
+        type: "recursion",
+        k,
+        c_in: c_k,
+        q,
+        r,
+        prevCoeffs,
+        coeffs: [...coeffs],
+        fixedUpTo: k,
+        justModifiedNext: q > 0 ? k + 1 : -1,
+        addedNewPower,
+        digitsA: [...digitsA],
+        len
+      });
+
+      k++;
+    }
+
+    // Si d = 0, todos los coeficientes quedan en 0; en la forma canónica decimal compactamos ceros líderes salvo k=0
+    let canonicalCoeffs = [...coeffs];
+    while (canonicalCoeffs.length > 1 && canonicalCoeffs[canonicalCoeffs.length - 1] === 0) {
+      canonicalCoeffs.pop();
+    }
+
+    // Estado final: Expresión canónica en base 10
+    timeline.push({
+      type: "final",
+      coeffs: [...coeffs],
+      canonicalCoeffs,
+      fixedUpTo: coeffs.length - 1,
+      digitsA: [...digitsA],
+      len
+    });
+  }
+
+  function formatPolyFromCoeffs(coeffs, opts = {}) {
+    const {
+      fixedUpTo = -1,
+      activeK = -1,
+      justUpdatedK = -1,
+      prevNextVal = null,
+      qAdded = 0
+    } = opts;
+
+    const terms = [];
+    for (let m = coeffs.length - 1; m >= 0; m--) {
+      const val = coeffs[m];
+      let coeffBadge = "";
+
+      if (m === justUpdatedK && qAdded > 0 && prevNextVal !== null) {
+        coeffBadge = `<span style="background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; font-weight:bold;" title="${prevNextVal} +${qAdded} = ${val}">(${prevNextVal}+${qAdded}=${val})</span>`;
+      } else if (m === activeK) {
+        coeffBadge = `<span style="background:#d1fae5; color:#047857; padding:1px 6px; border-radius:4px; border:1px solid #6ee7b7; font-weight:bold;">${val}</span>`;
+      } else if (m <= fixedUpTo) {
+        coeffBadge = `<span style="color:#059669; font-weight:bold;">${val}</span>`;
+      } else if (val >= 10) {
+        coeffBadge = `<span style="background:#fef3c7; color:#b45309; padding:1px 5px; border-radius:4px; border:1px solid #fcd34d; font-weight:bold;">${val}</span>`;
+      } else {
+        coeffBadge = `<span style="color:#334155; font-weight:600;">${val}</span>`;
+      }
+
+      terms.push(`${coeffBadge}·10<sup>${m}</sup>`);
+    }
+    return terms.join(" + ");
+  }
+
+  function render() {
+    const total = timeline.length;
+    const state = timeline[currentStep];
+    const showHistory = chkHistory.checked;
+
+    badge.textContent = `Paso ${currentStep + 1} de${total}`;
+
+    // 1. Panel superior: expansión de A y distribución del dígito d
+    const len = state.len;
+    const termsA = [];
+    const termsDist = [];
+
+    for (let m = len - 1; m >= 0; m--) {
+      const a_m = state.digitsA[m];
+      termsA.push(`<span style="color:#0f172a; font-weight:600;">${a_m}</span>·10<sup>${m}</sup>`);
+
+      const p_m = a_m * digitD;
+      const highlightOver = p_m >= 10 ? "background:#fef3c7; color:#b45309; padding:0 4px; border-radius:3px;" : "";
+      termsDist.push(`(<span style="${highlightOver}">${a_m}×<span style="color:#7c3aed; font-weight:bold;">${digitD}</span></span>)·10<sup>${m}</sup>`);
+    }
+
+    let initHtml = `
+      <div><strong style="color:#2563eb;">A</strong> = ${strA} =${termsA.join(" + ")}</div>
+      <div><strong style="color:#7c3aed;">d</strong> = ${digitD}</div>
+    `;
+
+    if (currentStep >= 1) {
+      initHtml += `
+        <hr style="border:0; border-top:1px dashed #cbd5e1; margin:8px 0;">
+        <div><strong>A × d</strong> (distributiva término a término) = ${termsDist.join(" + ")}</div>
+      `;
+    }
+    initPanel.innerHTML = initHtml;
+
+    // 2. Lupa del algoritmo de la división en los pasos recursivos
+    if (state.type === "recursion") {
+      divBox.style.display = "block";
+      const k = state.k;
+      const c = state.c_in;
+      const q = state.q;
+      const r = state.r;
+
+      divDetail.innerHTML = `
+        <div>• Coeficiente acumulado en <b>10<sup>${k}</sup></b>: <b>c<sub>${k}</sub> = ${c}</b>${c >= 10 ? '<span style="color:#b45309;">(mayor o igual a 10, se aplica división euclidiana)</span>' : '<span style="color:#059669;">(ya pertenece a {0..9}, cociente q = 0)</span>'}</div>
+        <div>• Algoritmo de la división entre 10: <b>${c} = 10 · <span style="background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px;">${q}</span> + <span style="background:#d1fae5; color:#047857; padding:1px 6px; border-radius:4px;">${r}</span></b> &nbsp;(con 0 ≤${r} &lt; 10)</div>
+        <div>• Sustitución en base 10: <b>${c}·10<sup>${k}</sup> = (10·${q} + ${r})·10<sup>${k}</sup> = <span style="color:#dc2626;">${q}·10<sup>${k + 1}</sup></span> + <span style="color:#059669;">${r}·10<sup>${k}</sup></span></b></div>
+      `;
+    } else {
+      divBox.style.display = "none";
+    }
+
+    // 3. Panel de reescritura recursiva
+    let rewriteHtml = "";
+
+    if (state.type === "expand") {
+      rewriteHtml = `<div style="color:#64748b; font-family:system-ui, sans-serif; font-size:0.95rem;">Presiona <b>Siguiente →</b> para distribuir el factor <b style="color:#7c3aed;">${digitD}</b> en cada término de la expansión en base 10.</div>`;
+    } else {
+      const startIdx = showHistory ? 1 : (state.type === "final" ? timeline.length - 2 : currentStep);
+
+      for (let idx = startIdx; idx <= currentStep; idx++) {
+        const st = timeline[idx];
+        if (st.type === "dist_mult") {
+          const isLatest = idx === currentStep;
+          const polyStr = formatPolyFromCoeffs(st.coeffs, { fixedUpTo: -1 });
+          rewriteHtml += `
+            <div style="padding: 8px 12px; border-radius: 6px; background: ${isLatest ? '#eff6ff' : '#ffffff'}; border: 1px solid ${isLatest ? '#93c5fd' : '#e2e8f0'};">
+              <span style="color:#64748b; font-size:0.85rem; margin-right:8px;">[Producto inicial]</span>
+              A × ${digitD} =${polyStr}
+            </div>
+          `;
+        } else if (st.type === "recursion") {
+          const isLatest = idx === currentStep;
+          const prevNextVal = st.addedNewPower ? 0 : st.prevCoeffs[st.k + 1];
+          const polyStr = formatPolyFromCoeffs(st.coeffs, {
+            fixedUpTo: st.fixedUpTo,
+            activeK: isLatest ? st.k : -1,
+            justUpdatedK: isLatest ? st.justModifiedNext : -1,
+            prevNextVal,
+            qAdded: isLatest ? st.q : 0
+          });
+
+          rewriteHtml += `
+            <div style="padding: 8px 12px; border-radius: 6px; background: ${isLatest ? '#eff6ff' : '#ffffff'}; border: 1px solid ${isLatest ? '#93c5fd' : '#e2e8f0'};">
+              <span style="color:#2563eb; font-weight:bold; font-size:0.85rem; margin-right:8px;">[Paso k=${st.k}]</span>
+              A × ${digitD} =${polyStr}
+            </div>
+          `;
+        } else if (st.type === "final") {
+          const exactProd = (BigInt(strA) * BigInt(digitD)).toString();
+          const canonicalPoly = formatPolyFromCoeffs(st.canonicalCoeffs, { fixedUpTo: st.canonicalCoeffs.length - 1 });
+          rewriteHtml += `
+            <div style="margin-top: 6px; padding: 12px 16px; border-radius: 8px; background: #ecfdf5; border: 2px solid #10b981;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: #047857; text-transform: uppercase; margin-bottom: 4px;">Expresión canónica en base 10 completada</div>
+              <div>A × ${digitD} =${canonicalPoly}</div>
+              <div style="margin-top: 6px; font-size: 1.2rem; font-weight: bold; color: #1d4ed8;">
+                Escritura posicional: ${strA} × ${digitD} =${exactProd}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    rewritePanel.innerHTML = rewriteHtml;
+
+    // 4. Texto explicativo superior
+    if (state.type === "expand") {
+      desc.innerHTML = `<strong>1. Escritura en base 10:</strong> Descomponemos <b>${strA}</b> como combinación lineal de potencias de <b>10</b> antes de multiplicar por <b style="color:#7c3aed;">${digitD}</b>.`;
+    } else if (state.type === "dist_mult") {
+      desc.innerHTML = `<strong>2. Producto término a término:</strong> Multiplicamos cada cifra por <b style="color:#7c3aed;">${digitD}</b> usando <code>(a<sub>k</sub>·10<sup>k</sup>)×${digitD} = (a<sub>k</sub>·${digitD})·10<sup>k</sup></code>. Los coeficientes en amarillo son mayores o iguales a 10 y deben reducirse.`;
+    } else if (state.type === "recursion") {
+      const k = state.k;
+      if (state.q > 0) {
+        const nextOld = state.addedNewPower ? 0 : state.prevCoeffs[k + 1];
+        const nextNew = state.coeffs[k + 1];
+        desc.innerHTML = `<strong>Recursión en 10<sup>${k}</sup>:</strong> Aplicamos el algoritmo de la división a <b>${state.c_in}</b>: <b>${state.c_in} = 10·<span style="color:#dc2626;">${state.q}</span> + <span style="color:#059669;">${state.r}</span></b>. Dejamos fijo el residuo <b style="color:#059669;">${state.r}·10<sup>${k}</sup></b> y sumamos el cociente <b style="color:#dc2626;">+${state.q}</b> al coeficiente de <b>10<sup>${k + 1}</sup></b> (${nextOld} +${state.q} = <b>${nextNew}</b>).`; } else { desc.innerHTML = `<strong>Recursión en 10<sup>${k}</sup>:</strong> El coeficiente <b>${state.c_in}</b> ya es menor que 10 (<b>${state.c_in} = 10·0 + <span style="color:#059669;">${state.r}</span></b>). Queda fijado <b style="color:#059669;">${state.r}·10<sup>${k}</sup></b> sin acarreo hacia 10<sup>${k + 1}</sup>.`;
+      }
+    } else if (state.type === "final") {
+      const exactProd = (BigInt(strA) * BigInt(digitD)).toString();
+      desc.innerHTML = `<strong>Proceso recursivo finalizado:</strong> Todos los coeficientes pertenecen a <code>{0, 1, ..., 9}</code>. Leyendo los residuos de mayor a menor potencia obtenemos <b>${exactProd}</b>.`;
+    }
+
+    btnPrev.disabled = currentStep === 0;
+    btnNext.disabled = currentStep === total - 1;
+  }
+
+  function loadInputs() {
+    stopAuto();
+    const cA = sanitizeNatural(inpA.value);
+    const cD = inpD.value.trim();
+
+    if (cA === null || !/^\d$/.test(cD)) {
+      errBox.style.display = "block";
+      errBox.textContent = "Introduce un número natural válido en A y un único dígito entre 0 y 9 en d.";
+      return;
+    }
+
+    errBox.style.display = "none";
+    strA = cA;
+    digitD = Number(cD);
+    inpA.value = strA;
+    inpD.value = String(digitD);
+    buildTimeline();
+    currentStep = 0;
+    render();
+  }
+
+  btnCalc.addEventListener("click", loadInputs);
+  inpA.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+  inpD.addEventListener("keydown", e => { if (e.key === "Enter") loadInputs(); });
+  chkHistory.addEventListener("change", render);
+
+  btnNext.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep < timeline.length - 1) { currentStep++; render(); }
+  });
+
+  btnPrev.addEventListener("click", () => {
+    stopAuto();
+    if (currentStep > 0) { currentStep--; render(); }
+  });
+
+  btnReset.addEventListener("click", () => {
+    stopAuto();
+    currentStep = 0;
+    render();
+  });
+
+  btnPlay.addEventListener("click", () => {
+    if (timer) {
+      stopAuto();
+      return;
+    }
+    if (currentStep === timeline.length - 1) currentStep = 0;
+    render();
+    btnPlay.textContent = "⏸ Pausar";
+    timer = setInterval(() => {
+      if (currentStep < timeline.length - 1) {
+        currentStep++;
+        render();
+      } else {
+        stopAuto();
+      }
+    }, 2600);
+  });
+
+  buildTimeline();
+  render();
+})();
+</script>
+```
+
+Lo anterior se puede hacer de manera algorítmica y paso a paso, como se muestra en el siguiente ejemplo interactivo.
+
+
+#### [Ejemplo interactivo de multiplicación por un dígito](#mult-interactive2){style="color: #e92121;"}
 
 Para multiplicar un número natural por un dígito $d \in \{0, 1, \dots, 9\}$, operamos de derecha a izquierda sobre cada posición $10^k$. En cada paso calculamos el valor acumulado $P = (\text{cifra} \times d) + q_{\text{anterior}}$ y le aplicamos el **algoritmo de la división entre $10$**:
 
