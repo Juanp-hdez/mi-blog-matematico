@@ -2505,7 +2505,7 @@ entonces <span class="math inline">\(\mathbb{N} \subseteq A\)</span>. Es decir, 
 <h4 class="anchored" data-anchor-id="representación-gráfica-de-los-números-naturales"><span style="color: #e92121;">Representación gráfica de los números naturales</span></h4>
 <p>Observe que <span class="math inline">\(0 &lt; n\)</span> para todo <span class="math inline">\(n \in \mathbb{N} \setminus \{0\}\)</span>, y que si <span class="math inline">\(n,m \in \mathbb{N}\)</span> son tales que <span class="math inline">\(n &lt; m\)</span>, entonces <span class="math inline">\(S(n) &lt; S(m)\)</span>.</p>
 <p>Vamos a representar los números naturales de izquierda a derecha comenzando con el menor que es el <span class="math inline">\(0\)</span> y continuando con sus sucesores, como muestra la siguiente figura:</p>
-<div id="68bb5500" class="cell" data-execution_count="1">
+<div id="50ac2e3c" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2515,7 +2515,7 @@ entonces <span class="math inline">\(\mathbb{N} \subseteq A\)</span>. Es decir, 
 </div>
 </div>
 <p>En general, dados <span class="math inline">\(n,m \in \mathbb{N}\)</span> con <span class="math inline">\(n &lt;m\)</span>, gráficamente los representaremos con <span class="math inline">\(m\)</span> a la derecha de <span class="math inline">\(n\)</span>, como muestra la siguiente figura:</p>
-<div id="356c7649" class="cell" data-execution_count="2">
+<div id="bab41684" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -5278,7 +5278,38 @@ document.addEventListener("DOMContentLoaded", function() {
 <p>Supongamos ahora que el resultado es cierto para números de longitud <span class="math inline">\(s-1\)</span>. Consideremos <span class="math inline">\(n=a_{s}10^{s} + \cdots + a_1 10^1 + a_0 10^0\)</span> y <span class="math inline">\(m=b_{s}10^{s} + \cdots + b_1 10^1 + b_0 10^0\)</span>. Aplicando la hipótesis de inducción a los números <span class="math inline">\(n' = a_{s-1}10^{s-1} + \cdots + a_1 10^1 + a_0 10^0\)</span> y <span class="math inline">\(m' = b_{s-1}10^{s-1} + \cdots + b_1 10^1 + b_0 10^0\)</span>, obtenemos un número natural <span class="math inline">\(k' = r_{s-1}10^{s-1} + \cdots + r_1 10^1 + r_0 10^0\)</span> tal que <span class="math inline">\(c' \cdot 10^{s} + n' = m' + k'\)</span>, donde <span class="math inline">\(c' \in \{0,1\}\)</span>. Ahora, nuevamente de la hipótesis de inducción, existe <span class="math inline">\(r_{s} \in \{0,1, \dots, 9\}\)</span> tal que <span class="math inline">\(c'+b_{s}+r_{s}=c \cdot 10 + a_{s}\)</span>, donde <span class="math inline">\(c \in \{0,1\}\)</span>, luego si consideramos <span class="math inline">\(k=r_{s} \cdot 10^{s}+k'\)</span>, obtenemos que <span class="math display">\[m + k=c \cdot 10^{s+1}+n.\]</span></p>
 <p>Usando el lema anterior, si tenemos <span class="math display">\[n=a_{s}10^{s} + \cdots + a_1 10^1 + a_0 10^0\]</span> y <span class="math display">\[m=b_{s}10^{s} + \cdots + b_1 10^1 + b_0 10^0,\]</span> con <span class="math inline">\(a_{s} &gt; b_{s}\)</span>, entonces existe <span class="math inline">\(k'=r_{s-1}10^{s-1} + \cdots + r_1 10^1 + r_0 10^0\)</span> tal que <span class="math display">\[b_{s-1}10^{s-1}+ \cdots +b_{1}10^{1}+b_{0}10^{0}+ k'=c \cdot 10^{s}+a_{s-1}10^{s-1}+ \cdots +a_{1}10^{1}+ a_{0}10^{0},\]</span> donde <span class="math inline">\(c \in \{0,1\}\)</span>.</p>
 <p>Como <span class="math inline">\(a_{s} &gt; b_{s}\)</span> entonces <span class="math inline">\(a_{s} \geq b_{s} + c\)</span>, lo que implica que existe <span class="math inline">\(r_{s} \in \{0,1, \dots, 9\}\)</span> tal que <span class="math inline">\(b_{s}+c+r_{s}=a_{s}\)</span>. Si definimos <span class="math inline">\(k=r_{s} \cdot 10^{s}+k'\)</span>, obtenemos que <span class="math inline">\(m + k=n.\)</span></p>
-<p>Lo anterior nos permite probar el recíproco, ya que si <span class="math inline">\(n=a_{s}a_{s-1} \cdots a_{1}a_{0}\)</span>, <span class="math inline">\(m=b_{s}b_{s-1} \cdots b_{1}b_{0}\)</span> y <span class="math inline">\((a_s, \dots, a_0) &gt; (b_s, \dots, b_0)\)</span> en el orden lexicográfico, entonces existe un <span class="math inline">\(j\)</span> tal que <span class="math inline">\(a_j &gt; b_j\)</span> y <span class="math inline">\(a_i = b_i\)</span> para todo <span class="math inline">\(i &gt; j\)</span>. Luego existe <span class="math inline">\(k=r_{j}r_{j-1} \cdots r_0\)</span> tal que <span class="math inline">\(a_{j}a_{j-1} \cdots a_{0} = b_{j}b_{j-1} \cdots b_{0} + r_{j}r_{j-1} \cdots r_0\)</span>. Como <span class="math inline">\(b_{i}=a_{i}\)</span> para todo <span class="math inline">\(i &gt; j\)</span>, entonces <span class="math inline">\(k &gt; 0\)</span> y <span class="math inline">\(n = m + k\)</span>, lo que implica que <span class="math inline">\(n &gt; m\)</span> en <span class="math inline">\(\mathbb{N}\)</span>.</p>
+<p>Lo anterior nos permite probar el recíproco, ya que si <span class="math inline">\(n=a_{s}a_{s-1} \cdots a_{1}a_{0}\)</span>, <span class="math inline">\(m=b_{s}b_{s-1} \cdots b_{1}b_{0}\)</span> y <span class="math inline">\((a_s, \dots, a_0) &gt; (b_s, \dots, b_0)\)</span> en el orden lexicográfico, entonces existe un <span class="math inline">\(j\)</span> tal que <span class="math inline">\(a_j &gt; b_j\)</span> y <span class="math inline">\(a_i = b_i\)</span> para todo <span class="math inline">\(i &gt; j\)</span>. Luego existe <span class="math inline">\(k=r_{j}r_{j-1} \cdots r_0\)</span> tal que <span class="math inline">\(a_{j}a_{j-1} \cdots a_{0} = b_{j}b_{j-1} \cdots b_{0} + r_{j}r_{j-1} \cdots r_0\)</span>. Como <span class="math inline">\(b_{i}=a_{i}\)</span> para todo <span class="math inline">\(i &gt; j\)</span>, entonces <span class="math inline">\(k &gt; 0\)</span> y <span class="math inline">\(n = m + k\)</span>, lo que implica que <span class="math inline">\(n &gt; m\)</span>.</p>
+</section>
+<section id="observación-1" class="level4">
+<h4 class="anchored" data-anchor-id="observación-1"><span style="color: #e92121;">Observación:</span></h4>
+<p>La escritura en base <span class="math inline">\(10\)</span> no es otra cosa que contar de <span class="math inline">\(10\)</span> en <span class="math inline">\(10\)</span>, ya que esta escritura se obtiene aplicando el algoritmo de la división por <span class="math inline">\(10\)</span> obteniendo un residuo que resulta ser un número entre <span class="math inline">\(0\)</span> y <span class="math inline">\(9\)</span>. Históricamente se cree que la escritura en base <span class="math inline">\(10\)</span> es consecuencia de que los humanos tenemos diez dedos, lo que nos permite contar hasta diez y luego agrupar de diez en diez. Por lo tanto, la escritura en base <span class="math inline">\(10\)</span> es una consecuencia de nuestra anatomía y de nuestra capacidad de contar. Desde el punto de vista formal, la base <span class="math inline">\(10\)</span> no tiene nada de especial, es decir, se puede hacer lo mismo escogiendo otra base, como por ejemplo la base <span class="math inline">\(2\)</span> (binaria), que es fundamental en computación. También se sabe que existieron culturas que usaron otro tipo de bases, como la base <span class="math inline">\(60\)</span> (sexagesimal) que se usaba en Babilonia y que también utilizaron los Mayas y que aún se conserva en la medición del tiempo y de los ángulos.</p>
+</section>
+</section>
+<section id="representación-de-los-números-naturales-en-base-2" class="level3">
+<h3 class="anchored" data-anchor-id="representación-de-los-números-naturales-en-base-2"><span style="color: #1e8449;">Representación de los números naturales en base <span class="math inline">\(2\)</span></span></h3>
+<p>Vamos a discutir la representación en base <span class="math inline">\(2\)</span>, ya que es de gran importancia en computación. Los resultados que vamos a presentar son análogos a los que se obtuvieron para la base <span class="math inline">\(10\)</span>.</p>
+<p>Siguiendo la analogía con la base <span class="math inline">\(10\)</span>, el primer resultado que queremos demostrar es el siguiente.</p>
+<section id="escritura-en-base-2" class="level4">
+<h4 class="anchored" data-anchor-id="escritura-en-base-2"><span style="color: #e92121;">Escritura en base <span class="math inline">\(2\)</span></span></h4>
+<p>Todo <span class="math inline">\(n \in \mathbb{N}\)</span> se puede escribir como una suma <span class="math display">\[\begin{equation}
+n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k} \label{eq:b2}
+\end{equation}\]</span> para cierto <span class="math inline">\(k \in \mathbb{N}\)</span> y donde <span class="math inline">\(0 \leq r_{i} \leq 2\)</span> para <span class="math inline">\(i=1, \dots ,k\)</span>.</p>
+<p>Además la escritura es única, es decir, si <span class="math display">\[n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k}=s_{0} \cdot 2^{0}+s_{1} \cdot 2^{1} + s_{2} \cdot 2^{2}+ \cdots + s_{l} \cdot 2^{l},\]</span> entonces <span class="math inline">\(k=l\)</span> y <span class="math inline">\(r_{i}=s_{i}\)</span> para todo <span class="math inline">\(i=0,1, \dots ,k\)</span>.</p>
+<p>La demostración es análoga a la que se hizo para la base <span class="math inline">\(10\)</span>, usando el algoritmo de la división por <span class="math inline">\(2\)</span> y el principio de inducción.</p>
+</section>
+<section id="ejercicio-4" class="level4">
+<h4 class="anchored" data-anchor-id="ejercicio-4"><span style="color: #e92121;">Ejercicio:</span></h4>
+<p>Demuestre el resultado anterior, es decir, que todo número natural se puede escribir de manera única como una suma de potencias de <span class="math inline">\(2\)</span> con coeficientes <span class="math inline">\(0\)</span> o <span class="math inline">\(1\)</span>.</p>
+</section>
+<section id="ejemplo-5" class="level4">
+<h4 class="anchored" data-anchor-id="ejemplo-5"><span style="color: #e92121;">Ejemplo:</span></h4>
+<ul>
+<li>El número <span class="math inline">\(3\)</span> en base <span class="math inline">\(2\)</span> se escribe como <span class="math inline">\(11\)</span>, ya que <span class="math inline">\(3=1 \cdot 2^{1}+1 \cdot 2^{0}\)</span>.</li>
+<li>El número <span class="math inline">\(10\)</span> en base <span class="math inline">\(2\)</span> se escribe como <span class="math inline">\(1010\)</span>, ya que <span class="math inline">\(10=1 \cdot 2^{3}+0 \cdot 2^{2}+1 \cdot 2^{1}+0 \cdot 2^{0}\)</span>.</li>
+</ul>
+</section>
+<section id="ejemplo-interactivo-de-la-representación-en-base-2" class="level4">
+<h4 class="anchored" data-anchor-id="ejemplo-interactivo-de-la-representación-en-base-2"><span style="color: #e92121;">Ejemplo interactivo de la representación en base <span class="math inline">\(2\)</span></span></h4>
 
 
 </section>

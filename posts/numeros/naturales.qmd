@@ -5401,4 +5401,38 @@ Usando el lema anterior, si tenemos $$n=a_{s}10^{s} + \cdots + a_1 10^1 + a_0 10
 
 Como $a_{s} > b_{s}$ entonces $a_{s} \geq b_{s} + c$, lo que implica que existe $r_{s} \in \{0,1, \dots, 9\}$ tal que $b_{s}+c+r_{s}=a_{s}$. Si definimos $k=r_{s} \cdot 10^{s}+k'$, obtenemos que $m + k=n.$
 
-Lo anterior nos permite probar el recíproco, ya que si $n=a_{s}a_{s-1} \cdots a_{1}a_{0}$, $m=b_{s}b_{s-1} \cdots b_{1}b_{0}$ y $(a_s, \dots, a_0) > (b_s, \dots, b_0)$ en el orden lexicográfico, entonces existe un $j$ tal que $a_j > b_j$ y $a_i = b_i$ para todo $i > j$. Luego existe $k=r_{j}r_{j-1} \cdots r_0$ tal que $a_{j}a_{j-1} \cdots a_{0} = b_{j}b_{j-1} \cdots b_{0} + r_{j}r_{j-1} \cdots r_0$. Como $b_{i}=a_{i}$ para todo $i > j$, entonces $k > 0$ y $n = m + k$, lo que implica que $n > m$ en $\mathbb{N}$.
+Lo anterior nos permite probar el recíproco, ya que si $n=a_{s}a_{s-1} \cdots a_{1}a_{0}$, $m=b_{s}b_{s-1} \cdots b_{1}b_{0}$ y $(a_s, \dots, a_0) > (b_s, \dots, b_0)$ en el orden lexicográfico, entonces existe un $j$ tal que $a_j > b_j$ y $a_i = b_i$ para todo $i > j$. Luego existe $k=r_{j}r_{j-1} \cdots r_0$ tal que $a_{j}a_{j-1} \cdots a_{0} = b_{j}b_{j-1} \cdots b_{0} + r_{j}r_{j-1} \cdots r_0$. Como $b_{i}=a_{i}$ para todo $i > j$, entonces $k > 0$ y $n = m + k$, lo que implica que $n > m$.
+
+#### [Observación:]{style="color: #e92121;"}
+
+La escritura en base $10$ no es otra cosa que contar de $10$ en $10$, ya que esta escritura se obtiene aplicando el algoritmo de la división por $10$ obteniendo un residuo que resulta ser un número entre $0$ y $9$. Históricamente se cree que la escritura en base $10$ es consecuencia de que los humanos tenemos diez dedos, lo que nos permite contar hasta diez y luego agrupar de diez en diez. Por lo tanto, la escritura en base $10$ es una consecuencia de nuestra anatomía y de nuestra capacidad de contar. Desde el punto de vista formal, la base $10$ no tiene nada de especial, es decir, se puede hacer lo mismo escogiendo otra base, como por ejemplo la base $2$ (binaria), que es fundamental en computación. También se sabe que existieron culturas que usaron otro tipo de bases, como la base $60$ (sexagesimal) que se usaba en Babilonia y que también utilizaron los Mayas y que aún se conserva en la medición del tiempo y de los ángulos. 
+
+### [Representación de los números naturales en base $2$]{style="color: #1e8449;"}
+
+Vamos a discutir la representación en base $2$, ya que es de gran importancia en computación. Los resultados que vamos a presentar son análogos a los que se obtuvieron para la base $10$.  
+
+Siguiendo la analogía con la base $10$, el primer resultado que queremos demostrar es el siguiente.
+
+#### [Escritura en base $2$]{style="color: #e92121;"}
+
+Todo $n \in \mathbb{N}$ se puede escribir como una suma 
+\begin{equation}
+n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k} \label{eq:b2}
+\end{equation}  para cierto $k \in \mathbb{N}$ y donde $0 \leq r_{i} \leq 2$ para $i=1, \dots ,k$.
+
+Además la escritura es única, es decir, si $$n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k}=s_{0} \cdot 2^{0}+s_{1} \cdot 2^{1} + s_{2} \cdot 2^{2}+ \cdots + s_{l} \cdot 2^{l},$$ entonces $k=l$ y $r_{i}=s_{i}$ para todo $i=0,1, \dots ,k$.
+
+La demostración es análoga a la que se hizo para la base $10$, usando el algoritmo de la división por $2$ y el principio de inducción. 
+
+#### [Ejercicio:]{style="color: #e92121;"} 
+
+Demuestre el resultado anterior, es decir, que todo número natural se puede escribir de manera única como una suma de potencias de $2$ con coeficientes $0$ o $1$.
+
+#### [Ejemplo:]{style="color: #e92121;"}
+
+* El número $3$ en base $2$ se escribe como $11$, ya que $3=1 \cdot 2^{1}+1 \cdot 2^{0}$.
+* El número $10$ en base $2$ se escribe como $1010$, ya que $10=1 \cdot 2^{3}+0 \cdot 2^{2}+1 \cdot 2^{1}+0 \cdot 2^{0}$.
+
+#### [Ejemplo interactivo de la representación en base $2$]{style="color: #e92121;"}
+
+
