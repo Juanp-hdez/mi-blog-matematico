@@ -5418,7 +5418,7 @@ Siguiendo la analogía con la base $10$, el primer resultado que queremos demost
 Todo $n \in \mathbb{N}$ se puede escribir como una suma 
 \begin{equation}
 n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k} \label{eq:b2}
-\end{equation}  para cierto $k \in \mathbb{N}$ y donde $0 \leq r_{i} \leq 2$ para $i=1, \dots ,k$.
+\end{equation}  para cierto $k \in \mathbb{N}$ y donde $0 \leq r_{i} \leq 1$ para $i=1, \dots ,k$.
 
 Además la escritura es única, es decir, si $$n=r_{0} \cdot 2^{0}+r_{1} \cdot 2^{1} + r_{2} \cdot 2^{2}+ \cdots + r_{k} \cdot 2^{k}=s_{0} \cdot 2^{0}+s_{1} \cdot 2^{1} + s_{2} \cdot 2^{2}+ \cdots + s_{l} \cdot 2^{l},$$ entonces $k=l$ y $r_{i}=s_{i}$ para todo $i=0,1, \dots ,k$.
 
@@ -5436,3 +5436,479 @@ Demuestre el resultado anterior, es decir, que todo número natural se puede esc
 #### [Ejemplo interactivo de la representación en base $2$]{style="color: #e92121;"}
 
 
+Dado un número natural $N$ en base $10$, en cada etapa tomamos el valor restante $V$ y buscamos la **mayor potencia de $2$** tal que $2^k \le V$. Aplicando el **algoritmo de la división** con divisor $2^k$:
+
+$$V = 2^k \cdot 1 + r.$$
+
+El cociente $1$ indica que la potencia $2^k$ forma parte de la expansión binaria, y el residuo $r$ es el nuevo número que debemos descomponer. Las potencias menores donde el residuo actual ya es menor que $2^j$ reciben el dígito binario $0$.
+
+```{=html}
+<style>
+  .b2p-wrap {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    max-width: 980px;
+    margin: 20px auto;
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .b2p-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+  .b2p-field {
+    flex: 2;
+    min-width: 200px;
+  }
+  .b2p-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .b2p-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font-size: 1.08rem;
+    font-family: monospace;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+  }
+  .b2p-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  .b2p-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .b2p-btn-dark { background: #0f172a; color: #fff; border: none; padding: 9px 18px; }
+  .b2p-btn-blue { background: #2563eb; color: #fff; border: none; }
+  .b2p-btn-green { background: #10b981; color: #fff; border: none; }
+  .b2p-chip {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+  .b2p-section {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .b2p-sec-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+</style>
+<div class="b2p-wrap" id="b2p-root">
+  <div class="b2p-row">
+    <div class="b2p-field">
+      <label for="b2p-inp-n">Número natural en base 10</label>
+      <input id="b2p-inp-n" type="text" inputmode="numeric" value="45">
+    </div>
+    <button id="b2p-btn-calc" type="button" class="b2p-btn b2p-btn-dark">Convertir</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;font-size:0.84rem;color:#64748b;">
+    <strong>Ejemplos rápidos:</strong>
+    <button type="button" class="b2p-chip" data-n="13">13 (1101₂)</button>
+    <button type="button" class="b2p-chip" data-n="45">45 (101101₂)</button>
+    <button type="button" class="b2p-chip" data-n="100">100 (1100100₂)</button>
+    <button type="button" class="b2p-chip" data-n="255">255 (11111111₂)</button>
+    <button type="button" class="b2p-chip" data-n="0">0 (0₂)</button>
+  </div>
+  <div id="b2p-error" style="display:none;padding:10px 14px;margin-bottom:14px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;font-size:0.9rem;"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+    <span id="b2p-badge" style="background:#2563eb;color:#fff;padding:4px 12px;border-radius:999px;font-size:0.85rem;font-weight:600;">Paso 1</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="b2p-btn-reset" type="button" class="b2p-btn">↺ Reiniciar</button>
+      <button id="b2p-btn-prev" type="button" class="b2p-btn">← Anterior</button>
+      <button id="b2p-btn-play" type="button" class="b2p-btn b2p-btn-green">▶ Reproducir</button>
+      <button id="b2p-btn-next" type="button" class="b2p-btn b2p-btn-blue">Siguiente →</button>
+    </div>
+  </div>
+  <div id="b2p-desc" style="min-height:54px;padding:12px 16px;background:#f1f5f9;border-left:4px solid #2563eb;border-radius:6px;margin-bottom:16px;font-size:1rem;color:#1e293b;line-height:1.5;"></div>
+  <div class="b2p-section">
+    <div class="b2p-sec-title">1. Registro del Algoritmo de la División (Dividendo = 2<sup>k</sup> · Cociente + Residuo)</div>
+    <div id="b2p-log" style="display:flex;flex-direction:column;gap:8px;font-family:'Courier New',Consolas,monospace;font-size:0.96rem;"></div>
+  </div>
+  <div class="b2p-section" style="margin-bottom:0;">
+    <div class="b2p-sec-title">2. Construcción de la Expansión Binaria por Potencias de 2</div>
+    <div id="b2p-bits-grid" style="display:flex;align-items:center;gap:6px;min-width:max-content;margin-bottom:12px;"></div>
+    <div id="b2p-poly-out" style="font-family:'Courier New',Consolas,monospace;font-size:1.02rem;color:#0f172a;line-height:1.75;"></div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var numStr = "45";
+  var steps = [];
+  var currentStep = 0;
+  var timer = null;
+
+  var inpN = document.getElementById("b2p-inp-n");
+  var errBox = document.getElementById("b2p-error");
+  var badge = document.getElementById("b2p-badge");
+  var desc = document.getElementById("b2p-desc");
+  var logEl = document.getElementById("b2p-log");
+  var bitsGrid = document.getElementById("b2p-bits-grid");
+  var polyOut = document.getElementById("b2p-poly-out");
+  var btnPrev = document.getElementById("b2p-btn-prev");
+  var btnNext = document.getElementById("b2p-btn-next");
+  var btnPlay = document.getElementById("b2p-btn-play");
+  var btnReset = document.getElementById("b2p-btn-reset");
+  var btnCalc = document.getElementById("b2p-btn-calc");
+
+  function pow2Big(exp) {
+    return 1n << BigInt(exp);
+  }
+
+  function highestPowerLe(valBig) {
+    var k = 0;
+    while ((1n << BigInt(k + 1)) <= valBig) {
+      k++;
+    }
+    return k;
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btnPlay.textContent = "▶ Reproducir";
+    }
+  }
+
+  function sanitizeNatural(val) {
+    var clean = val.trim();
+    if (!/^\d+$/.test(clean)) return null;
+    return clean.replace(/^0+(?=\d)/, "");
+  }
+
+  function buildSteps() {
+    steps = [];
+    var N = BigInt(numStr);
+
+    if (N === 0n) {
+      steps.push({
+        type: "zero",
+        maxExp: 0,
+        bits: [0],
+        activeExp: 0,
+        dividend: "0",
+        divisorExp: 0,
+        divisorVal: "1",
+        quotient: "0",
+        remainder: "0"
+      });
+      return;
+    }
+
+    var maxExp = highestPowerLe(N);
+    var bits = new Array(maxExp + 1).fill(0);
+    var rem = N;
+    var lastOneExp = maxExp + 1;
+
+    // Paso 0: Planteamiento y búsqueda de la mayor potencia de 2 menor o igual que N
+    steps.push({
+      type: "intro",
+      maxExp: maxExp,
+      bits: bits.slice(),
+      activeExp: maxExp,
+      dividend: N.toString(),
+      divisorExp: maxExp,
+      divisorVal: pow2Big(maxExp).toString(),
+      quotient: "1",
+      remainder: N.toString(),
+      zeroFrom: maxExp + 1,
+      zeroTo: maxExp + 1
+    });
+
+    while (rem > 0n) {
+      var k = highestPowerLe(rem);
+      var p2 = pow2Big(k);
+      var q = rem / p2; // siempre 1n para la mayor potencia <= rem
+      var nextRem = rem - p2 * q;
+
+      // Las posiciones entre (lastOneExp - 1) hacia abajo hasta (k + 1) tienen bit 0
+      var zeroStart = lastOneExp - 1;
+      var zeroEnd = k + 1;
+      for (var z = zeroStart; z >= zeroEnd; z--) {
+        bits[z] = 0;
+      }
+      bits[k] = 1;
+
+      steps.push({
+        type: "divide",
+        maxExp: maxExp,
+        bits: bits.slice(),
+        activeExp: k,
+        dividend: rem.toString(),
+        divisorExp: k,
+        divisorVal: p2.toString(),
+        quotient: q.toString(),
+        remainder: nextRem.toString(),
+        zeroFrom: zeroStart,
+        zeroTo: zeroEnd,
+        hasZeros: zeroStart >= zeroEnd
+      });
+
+      rem = nextRem;
+      lastOneExp = k;
+    }
+
+    // Si tras el último bit '1' quedan posiciones menores (hasta 0), son ceros
+    if (lastOneExp > 0) {
+      for (var tail = lastOneExp - 1; tail >= 0; tail--) {
+        bits[tail] = 0;
+      }
+      steps.push({
+        type: "tail_zeros",
+        maxExp: maxExp,
+        bits: bits.slice(),
+        activeExp: 0,
+        dividend: "0",
+        divisorExp: 0,
+        divisorVal: "1",
+        quotient: "0",
+        remainder: "0",
+        zeroFrom: lastOneExp - 1,
+        zeroTo: 0
+      });
+    }
+
+    steps.push({
+      type: "done",
+      maxExp: maxExp,
+      bits: bits.slice(),
+      activeExp: -1,
+      binaryStr: bits.slice().reverse().join("")
+    });
+  }
+
+  function render() {
+    var total = steps.length;
+    var st = steps[currentStep];
+    var maxExp = st.maxExp;
+
+    badge.textContent = "Paso " + (currentStep + 1) + " de " + total;
+
+    // Determinar hasta qué bit hemos asignado valor en el paso actual
+    var knownDownTo = maxExp + 1;
+    if (st.type === "zero") {
+      knownDownTo = 0;
+    } else if (st.type === "divide") {
+      knownDownTo = st.activeExp;
+    } else if (st.type === "tail_zeros" || st.type === "done") {
+      knownDownTo = 0;
+    }
+
+    // 1. Panel superior: registro de divisiones por la mayor potencia de 2
+    var logHtml = "";
+    if (st.type === "zero") {
+      logHtml = "<div style='padding:10px 12px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;'>" +
+        "0 = 2<sup>0</sup> · 0 + 0 → Residuo 0, por lo tanto 0<sub>10</sub> = <b>0<sub>2</sub></b>." +
+        "</div>";
+    } else if (st.type === "intro") {
+      logHtml = "<div style='color:#475569;font-family:system-ui,sans-serif;font-size:0.95rem;'>" +
+        "Número inicial: <b>" + st.dividend + "</b>. La mayor potencia de 2 menor o igual que " + st.dividend +
+        " es <b>2<sup>" + maxExp + "</sup> = " + st.divisorVal + "</b> (pues 2<sup>" + (maxExp + 1) + "</sup> = " + pow2Big(maxExp + 1).toString() + " &gt; " + st.dividend + "). " +
+        "Presiona <b>Siguiente →</b> para aplicar la primera división." +
+        "</div>";
+    } else {
+      var lastDivIdx = st.type === "divide" ? currentStep : total - 1;
+      for (var i = 1; i <= lastDivIdx; i++) {
+        var item = steps[i];
+        if (item.type !== "divide") continue;
+        var isCurrent = (i === currentStep && st.type === "divide");
+        var zeroNote = item.hasZeros
+          ? "<div style='margin-top:4px;font-size:0.83rem;color:#64748b;'>↳ Como el residuo " + item.remainder + " es menor que 2<sup>" + (item.divisorExp - 1) + "</sup>, los bits desde 2<sup>" + item.zeroFrom + "</sup> hasta 2<sup>" + item.zeroTo + "</sup> son <b>0</b>.</div>"
+          : "";
+
+        logHtml += "<div style='padding:9px 12px;border-radius:6px;background:" + (isCurrent ? "#eff6ff" : "#ffffff") + ";border:1px solid " + (isCurrent ? "#93c5fd" : "#e2e8f0") + ";'>" +
+          "<div><strong style='color:#2563eb;'>[Divisor 2<sup>" + item.divisorExp + "</sup> = " + item.divisorVal + "]</strong> " +
+          "<b>" + item.dividend + "</b> = <b>" + item.divisorVal + "</b> · <span style='background:#d1fae5;color:#047857;padding:1px 6px;border-radius:4px;font-weight:bold;'>" + item.quotient + "</span> + " +
+          "<span style='background:#fef3c7;color:#b45309;padding:1px 6px;border-radius:4px;font-weight:bold;'>" + item.remainder + "</span></div>" +
+          zeroNote +
+          "</div>";
+      }
+
+      if (st.type === "tail_zeros") {
+        logHtml += "<div style='padding:9px 12px;border-radius:6px;background:#f1f5f9;border:1px solid #cbd5e1;'>" +
+          "<strong>[Completar bits restantes]</strong> El residuo ya es <b>0</b>; las potencias menores restantes (2<sup>" + st.zeroFrom + "</sup> … 2<sup>0</sup>) reciben el bit <b>0</b>." +
+          "</div>";
+      }
+
+      if (st.type === "done") {
+        logHtml += "<div style='padding:12px 14px;border-radius:8px;background:#ecfdf5;border:2px solid #10b981;font-weight:bold;color:#047857;font-size:1.05rem;'>" +
+          numStr + "<sub>10</sub> = " + st.binaryStr + "<sub>2</sub>" +
+          "</div>";
+      }
+    }
+    logEl.innerHTML = logHtml;
+
+    // 2. Grilla de bits por potencia 2^k
+    var gridHtml = "";
+    for (var exp = maxExp; exp >= 0; exp--) {
+      var bitVal = st.bits[exp];
+      var isAssigned = exp >= knownDownTo;
+      var isFocused = (st.type === "divide" && exp === st.activeExp);
+      var isZeroSpan = (st.type === "divide" && st.hasZeros && exp <= st.zeroFrom && exp >= st.zeroTo) ||
+                       (st.type === "tail_zeros" && exp <= st.zeroFrom && exp >= st.zeroTo);
+
+      var boxBg = "#ffffff";
+      var boxBorder = "1px solid #cbd5e1";
+      var textCol = "#cbd5e1";
+      var labelBit = "?";
+
+      if (isAssigned) {
+        labelBit = String(bitVal);
+        if (isFocused) {
+          boxBg = "#d1fae5";
+          boxBorder = "2px solid #10b981";
+          textCol = "#047857";
+        } else if (isZeroSpan) {
+          boxBg = "#fef3c7";
+          boxBorder = "1px solid #f59e0b";
+          textCol = "#b45309";
+        } else if (bitVal === 1) {
+          boxBg = "#eff6ff";
+          boxBorder = "1px solid #60a5fa";
+          textCol = "#1d4ed8";
+        } else {
+          boxBg = "#f8fafc";
+          boxBorder = "1px solid #cbd5e1";
+          textCol = "#475569";
+        }
+      }
+
+      gridHtml += "<div style='display:flex;flex-direction:column;align-items:center;gap:4px;min-width:3.4rem;font-family:monospace;'>" +
+        "<div style='font-size:0.82rem;font-family:system-ui,sans-serif;font-weight:700;color:#334155;'>2<sup>" + exp + "</sup></div>" +
+        "<div style='font-size:0.74rem;color:#64748b;'>(" + pow2Big(exp).toString() + ")</div>" +
+        "<div style='width:2.7rem;height:2.5rem;display:flex;align-items:center;justify-content:center;background:" + boxBg + ";border:" + boxBorder + ";border-radius:6px;font-size:1.3rem;font-weight:bold;color:" + textCol + ";'>" + labelBit + "</div>" +
+        "</div>";
+    }
+    bitsGrid.innerHTML = gridHtml;
+
+    // 3. Suma polinómica en potencias de 2
+    var polyTerms = [];
+    for (var p = maxExp; p >= 0; p--) {
+      var b = st.bits[p];
+      var assigned = p >= knownDownTo;
+      if (assigned) {
+        polyTerms.push("<b style='color:" + (b === 1 ? "#1d4ed8" : "#475569") + ";'>" + b + "</b>·2<sup>" + p + "</sup>");
+      } else {
+        polyTerms.push("<span style='color:#94a3b8;'>b<sub>" + p + "</sub>·2<sup>" + p + "</sup></span>");
+      }
+    }
+
+    if (st.type === "done") {
+      polyOut.innerHTML = "<b>" + numStr + "</b> = " + polyTerms.join(" + ") +
+        " &nbsp;⟹&nbsp; <strong style='color:#1d4ed8;font-size:1.12rem;'>" + st.binaryStr + "<sub>2</sub></strong>";
+    } else if (st.type === "zero") {
+      polyOut.innerHTML = "<b>0</b> = <b>0</b>·2<sup>0</sup> &nbsp;⟹&nbsp; <strong style='color:#1d4ed8;'>0<sub>2</sub></strong>";
+    } else {
+      var remSuffix = (st.type === "divide" && BigInt(st.remainder) > 0n)
+        ? " &nbsp;|&nbsp; Residuo pendiente por descomponer: <b style='color:#b45309;'>" + st.remainder + "</b>"
+        : "";
+      polyOut.innerHTML = "<b>" + numStr + "</b> = " + polyTerms.join(" + ") + remSuffix;
+    }
+
+    // 4. Descripción del paso
+    if (st.type === "zero") {
+      desc.innerHTML = "El cero en base 10 se representa directamente como <b>0<sub>2</sub></b>.";
+    } else if (st.type === "intro") {
+      desc.innerHTML = "<strong>Inicio:</strong> Para convertir <b>" + st.dividend + "</b> a base 2, la mayor potencia de 2 menor o igual que " + st.dividend + " es <b>2<sup>" + maxExp + "</sup> = " + st.divisorVal + "</b>.";
+    } else if (st.type === "divide") {
+      desc.innerHTML = "<strong>División entre 2<sup>" + st.divisorExp + "</sup> (" + st.divisorVal + "):</strong> Al dividir <b>" + st.dividend + "</b> entre <b>" + st.divisorVal + "</b> obtenemos <b>" + st.dividend + " = " + st.divisorVal + "·1 + " + st.remainder + "</b>. Fijamos el bit <b style='color:#047857;'>1</b> en 2<sup>" + st.divisorExp + "</sup> y el nuevo dividendo es el residuo <b style='color:#b45309;'>" + st.remainder + "</b>.";
+    } else if (st.type === "tail_zeros") {
+      desc.innerHTML = "<strong>Ceros finales:</strong> Como el residuo ya es <b>0</b>, las potencias menores restantes (2<sup>" + st.zeroFrom + "</sup> hasta 2<sup>0</sup>) tienen coeficiente <b>0</b>.";
+    } else {
+      desc.innerHTML = "<strong>Conversión completa:</strong> Leyendo los coeficientes de 2<sup>" + maxExp + "</sup> a 2<sup>0</sup> obtenemos <b>" + numStr + "<sub>10</sub> = " + st.binaryStr + "<sub>2</sub></b>.";
+    }
+
+    btnPrev.disabled = currentStep === 0;
+    btnNext.disabled = currentStep === total - 1;
+  }
+
+  function loadNumber() {
+    stopAuto();
+    var clean = sanitizeNatural(inpN.value);
+    if (clean === null) {
+      errBox.style.display = "block";
+      errBox.textContent = "Introduce un número natural válido (solo dígitos del 0 al 9).";
+      return;
+    }
+    errBox.style.display = "none";
+    numStr = clean;
+    inpN.value = numStr;
+    buildSteps();
+    currentStep = 0;
+    render();
+  }
+
+  btnCalc.addEventListener("click", loadNumber);
+  inpN.addEventListener("keydown", function(e) { if (e.key === "Enter") loadNumber(); });
+
+  var chips = document.querySelectorAll(".b2p-chip");
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener("click", function() {
+      inpN.value = this.getAttribute("data-n");
+      loadNumber();
+    });
+  }
+
+  btnNext.addEventListener("click", function() {
+    stopAuto();
+    if (currentStep < steps.length - 1) { currentStep++; render(); }
+  });
+  btnPrev.addEventListener("click", function() {
+    stopAuto();
+    if (currentStep > 0) { currentStep--; render(); }
+  });
+  btnReset.addEventListener("click", function() {
+    stopAuto();
+    currentStep = 0;
+    render();
+  });
+  btnPlay.addEventListener("click", function() {
+    if (timer) { stopAuto(); return; }
+    if (currentStep === steps.length - 1) currentStep = 0;
+    render();
+    btnPlay.textContent = "⏸ Pausar";
+    timer = setInterval(function() {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        render();
+      } else {
+        stopAuto();
+      }
+    }, 2300);
+  });
+
+  buildSteps();
+  render();
+});
+</script>
+```
